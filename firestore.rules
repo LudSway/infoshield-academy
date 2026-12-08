@@ -1,6 +1,37 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  match /users/{userId} { allow read, write: if request.auth != null && request.auth.uid == userId; }
+  function signedIn() { return request.auth != null; }
+  function adminRole() {
+   return signedIn() &&
+    exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+    get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['superadmin', 'content-manager'];
+  }
+  function superAdmin() {
+   return signedIn() &&
+    exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+    get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'superadmin';
+  }
+  match /users/{userId} {
+   allow read: if signedIn() && (request.auth.uid == userId || adminRole());
+   allow create: if signedIn() && request.auth.uid == userId &&
+    request.resource.data.status == 'active';
+   allow update: if superAdmin() ||
+    (signedIn() && request.auth.uid == userId &&
+     request.resource.data.status == resource.data.status);
+   allow delete: if superAdmin();
+  }
+  match /admins/{userId} {
+   allow read: if signedIn() && (request.auth.uid == userId || superAdmin());
+   allow create, update, delete: if superAdmin();
+  }
+  match /managedCourses/{courseId} {
+   allow read: if resource.data.published == true || adminRole();
+   allow create, update, delete: if adminRole();
+  }
+  match /announcements/{announcementId} {
+   allow read: if resource.data.published == true || adminRole();
+   allow create, update, delete: if adminRole();
+  }
  }
 }
