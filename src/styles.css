@@ -499,3 +499,6 @@ main{margin-top:54px;margin-bottom:58px}
 /* Personal learning streak */
 .stats.dash{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:680px){.stats.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Varied practice question formats */
+.practice-short-answer{display:block;width:100%;box-sizing:border-box;margin:12px 0 6px;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1.6;resize:vertical}.practice-short-answer:focus{outline:2px solid #9ab69b;outline-offset:1px}.practice-guidance{display:block;color:var(--muted);font-size:10px;line-height:1.6;margin:5px 0 10px}.practice-question-top span{letter-spacing:.7px}
