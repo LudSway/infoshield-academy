@@ -763,3 +763,42 @@ main{margin-top:54px;margin-bottom:58px}
  .hero{padding-right:15px;padding-left:15px}.hero h1{font-size:2.2rem}.preview-bottom{grid-template-columns:repeat(3,minmax(0,1fr))}.preview-bottom small{font-size:7px}
  .stats{gap:10px;padding-right:10px;padding-left:10px}.format-tabs button{padding-right:8px;padding-left:8px}.admin-stat-grid article{padding:11px}
 }
+
+/* Simplified homepage */
+.home-hero-simple{min-height:0;padding:72px max(7vw,24px);display:block}
+.home-hero-simple>div{max-width:760px;margin:0 auto}
+.home-hero-simple h1{max-width:720px}
+.home-hero-simple .proof{display:block;margin-top:16px}
+.home-main-simple{max-width:1040px;margin:34px auto 70px}
+.home-start-card{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 30px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.home-start-card>div{max-width:620px}
+.home-start-card h2{margin:9px 0;font-size:clamp(1.5rem,3vw,2rem)}
+.home-start-card p{margin:0 0 10px;color:var(--muted);line-height:1.7}
+.home-start-card small{color:var(--muted)}
+.home-start-card .primary{flex:0 0 auto}
+.home-journey-simple{margin:38px 0}
+.home-journey-simple>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.home-journey-simple>div>span{display:grid;grid-template-columns:32px 1fr;column-gap:10px;align-items:center;padding:14px 12px;border:1px solid var(--line);border-radius:12px}
+.home-journey-simple>div>span>b{grid-row:span 2;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.home-journey-simple strong{font-size:13px}
+.home-journey-simple small{color:var(--muted);font-size:11px}
+.home-all-courses{margin:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.home-all-courses summary{cursor:pointer;list-style:none;font-weight:650;display:flex;justify-content:space-between;align-items:center}
+.home-all-courses summary::-webkit-details-marker{display:none}
+.home-all-courses summary:after{content:'+';font-size:20px;color:var(--accent)}
+.home-all-courses[open] summary:after{content:'−'}
+.home-all-courses .grid{margin-top:18px}
+.home-all-courses summary span{margin-left:auto;margin-right:12px;color:var(--muted);font-weight:400;font-size:12px}
+@media(max-width:680px){
+ .home-hero-simple{padding:48px 22px 38px}
+ .home-hero-simple h1{font-size:clamp(2.25rem,10vw,3rem)}
+ .home-hero-simple p{max-width:34ch}
+ .home-main-simple{width:calc(100% - 30px);margin:22px auto 45px}
+ .home-start-card{display:block;padding:20px}
+ .home-start-card h2{font-size:1.55rem}
+ .home-start-card .primary{width:100%;margin-top:16px}
+ .home-journey-simple{margin:28px 0}
+ .home-journey-simple>div{grid-template-columns:1fr;gap:8px}
+ .home-journey-simple>div>span{padding:12px}
+ .home-all-courses{margin:24px 0}
+}
