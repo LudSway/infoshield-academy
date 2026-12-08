@@ -435,3 +435,15 @@ main{margin-top:54px;margin-bottom:58px}
 .activity-private-note{margin:10px 0 14px;color:var(--soft);font-size:10px;line-height:1.6}
 .activity-lab>.primary:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:600px){.activity-case{padding:16px}.activity-case p{font-size:17px}.activity-hint{padding:14px}}
+
+
+/* Interactive decision simulation */
+.activity-decision{margin:22px 0 24px;padding:18px;border:1px solid var(--line);border-radius:8px;background:#fffefa}
+.activity-decision h4{margin:0 0 13px;color:var(--ink);font-size:13px;font-weight:700}
+.activity-decision .scenario-options button:disabled{cursor:default;opacity:.85;transform:none}
+.activity-decision-actions{display:flex;align-items:center;gap:12px;margin-top:15px}
+.activity-decision-actions .primary,.activity-decision-actions .outline{min-height:40px}
+.activity-decision-actions .practice-complete{margin:0}
+.activity-decision .feedback{margin:14px 0 0}
+.activity-lab .scenario-options button:focus-visible{outline:3px solid #9fc5ad;outline-offset:2px}
+@media(max-width:600px){.activity-decision{padding:14px}.activity-decision-actions{align-items:flex-start;flex-direction:column}}
