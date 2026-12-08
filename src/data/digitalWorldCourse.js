@@ -19,6 +19,7 @@ export const digitalWorldCourse = {
    scenario:{prompt:'A learner uses a phone to join an online class, download notes and ask a question in the class discussion. Which statement best describes these activities?',options:['They are all examples of participating in the digital world','Only downloading notes is digital activity','A phone cannot connect to digital services','Digital activity happens only at work'],answer:0,explanation:'Communication, learning and accessing information through connected devices are all part of the digital world.'},
    reflection:'Which three digital activities do you already use, and which one would you like to understand better?',
    videoSearch:'digital world explained digital literacy for absolute beginners',
+   videoId:'Cu3R5it4cQs',
    quiz:{question:'What best describes the digital world?',options:['Only social media websites','The environment of people, devices, software, information and networks','Only computers used in offices','A place separate from everyday life'],answer:1,explanation:'The digital world includes the technologies and services people use to interact, communicate and work with information.'}
   },
   {
@@ -38,6 +39,7 @@ export const digitalWorldCourse = {
    scenario:{prompt:'You want to attend a video meeting while away from home. What do you need?',options:['A suitable device, a connection and a meeting application or service','A printer only','A social media account only','A USB cable with no connected device'],answer:0,explanation:'A video meeting normally needs a device, a network connection and an application or web service that hosts the meeting.'},
    reflection:'Which device do you use most, and what task would be easier if you understood its settings better?',
    videoSearch:'computer smartphone hardware software operating system basics beginner',
+   videoId:'NARrnGza4kA',
    quiz:{question:'What is software?',options:['The physical screen of a phone','Programs and instructions that run on a device','A type of internet cable','A mobile network tower'],answer:1,explanation:'Software is the programs and instructions that tell digital devices what to do.'}
   },
   {
@@ -58,6 +60,7 @@ export const digitalWorldCourse = {
    scenario:{prompt:'You open a browser and type a website address to read an article. What are you using?',options:['The World Wide Web, which operates over the internet','A printer network only','An offline spreadsheet','A mobile phone operating system only'],answer:0,explanation:'Websites are accessed through browsers using the internet.'},
    reflection:'Which connection do you normally use: Wi-Fi, mobile data or both? What do you use a browser for?',
    videoSearch:'difference between internet and world wide web wifi mobile data explained beginner',
+   videoId:'grWLeMq4kFU',
    quiz:{question:'Which statement is correct?',options:['The web and internet are exactly the same','The internet is a network; the web is one service that uses it','The web works only on smartphones','A browser is the same as a Wi-Fi router'],answer:1,explanation:'The internet connects networks and devices. The web is one of the services that uses that connectivity.'}
   },
   {
