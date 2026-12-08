@@ -495,3 +495,7 @@ main{margin-top:54px;margin-bottom:58px}
 .challenge-feedback{padding:10px 12px;border-radius:6px;background:#f0f3ed}
 .challenge-success{padding:13px 14px;border-radius:7px;background:#e8f0e5;color:#315d3d;font-size:12px;font-weight:600}
 @media(max-width:680px){.weekly-challenge{padding:18px}.weekly-challenge>h2{font-size:23px}}
+
+/* Personal learning streak */
+.stats.dash{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:680px){.stats.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
