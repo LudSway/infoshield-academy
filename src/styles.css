@@ -447,3 +447,34 @@ main{margin-top:54px;margin-bottom:58px}
 .activity-decision .feedback{margin:14px 0 0}
 .activity-lab .scenario-options button:focus-visible{outline:3px solid #9fc5ad;outline-offset:2px}
 @media(max-width:600px){.activity-decision{padding:14px}.activity-decision-actions{align-items:flex-start;flex-direction:column}}
+
+/* Learning achievements */
+.achievement-overview{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin:26px 0 18px}
+.xp-panel,.stage-panel{min-height:190px;padding:23px 24px;border:1px solid var(--line);border-radius:9px;background:#f4f6f0}
+.achievement-kicker{display:block;color:var(--green);font-size:9px;font-weight:700;letter-spacing:1.35px}
+.xp-panel>strong{display:block;margin:13px 0 5px;color:var(--ink);font:600 42px/1 'DM Sans',sans-serif;font-variant-numeric:tabular-nums}
+.xp-panel>strong small{color:var(--green);font-size:15px}
+.xp-panel>p,.stage-panel>p{margin:7px 0 17px;color:var(--muted);font-size:11px;line-height:1.65}
+.xp-track{height:7px;overflow:hidden;border-radius:10px;background:#dfe6dc}
+.xp-track span{display:block;height:100%;border-radius:10px;background:#6d9878;transition:width .25s ease}
+.xp-next{display:block;margin-top:8px;color:var(--soft);font-size:10px}
+.stage-panel{background:#eaf0e7}
+.stage-emblem{display:grid;place-items:center;width:39px;height:39px;margin:13px 0 8px;border-radius:50%;background:#d8e5d4;color:var(--green);font-size:20px}
+.stage-panel h2{margin:0;color:var(--ink);font:600 23px/1.2 'Newsreader',serif}
+.stage-panel>p{margin:5px 0 0}
+.badges-section,.course-progress-section{margin:35px 0}
+.achievement-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:15px}
+.achievement-heading label{color:var(--green);font-size:9px;font-weight:700;letter-spacing:1.3px}
+.achievement-heading h2{margin:5px 0 0;font:600 25px 'Newsreader',serif}
+.achievement-heading>span{color:var(--soft);font-size:10px}
+.badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.achievement-badge{display:flex;align-items:center;gap:13px;min-height:88px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.achievement-badge.locked{opacity:.58;background:#f7f8f5}
+.badge-symbol{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#e9f0e5;color:var(--green);font-size:19px}
+.achievement-badge.locked .badge-symbol{background:#eef0ec;color:#89958d}
+.achievement-badge b,.achievement-badge small,.achievement-badge em{display:block}
+.achievement-badge b{color:var(--ink);font-size:12px}
+.achievement-badge small{margin-top:3px;color:var(--muted);font-size:10px;line-height:1.45}
+.achievement-badge em{margin-top:5px;color:var(--green);font-size:9px;font-style:normal;font-weight:700}
+.achievement-badge.locked em{color:var(--soft);font-weight:500}
+@media(max-width:680px){.achievement-overview{grid-template-columns:1fr}.xp-panel,.stage-panel{min-height:0;padding:19px}.badge-grid{grid-template-columns:1fr}.achievement-heading{align-items:flex-start;flex-direction:column;gap:5px}}
