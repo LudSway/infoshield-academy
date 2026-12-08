@@ -365,3 +365,17 @@ main{margin-top:54px;margin-bottom:58px}
 .home-threat-link>strong{color:var(--green);font-size:11px;white-space:nowrap}
 .account{margin-top:60px}
 @media(max-width:760px){.hero{padding-top:48px;padding-bottom:48px}.grid{grid-template-columns:1fr}.cover{height:115px}.home-threat-link{align-items:flex-start;flex-direction:column;gap:10px}.account{margin-top:45px}}
+
+
+/* Expanded beginner lesson content */
+.lesson-extra{margin:24px 0;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:#fbfcf9}
+.lesson-extra h3{margin:0 0 10px;font:600 19px/1.25 'Newsreader',serif;color:var(--ink)}
+.lesson-extra p,.lesson-extra li{color:var(--muted);font-size:13px;line-height:1.85}
+.lesson-extra p{margin:0}
+.lesson-extra ul{margin:8px 0 0;padding-left:19px}
+.term-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0}
+.term-list>div{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.term-list dt{margin-bottom:3px;color:var(--green);font-size:12px;font-weight:700}
+.term-list dd{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.activity-card{background:#f0f4ed;border-color:#dce5d9}
+@media(max-width:600px){.lesson-extra{padding:15px}.term-list{grid-template-columns:1fr;gap:8px}}
