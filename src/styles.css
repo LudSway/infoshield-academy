@@ -502,3 +502,25 @@ main{margin-top:54px;margin-bottom:58px}
 
 /* Varied practice question formats */
 .practice-short-answer{display:block;width:100%;box-sizing:border-box;margin:12px 0 6px;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:13px;line-height:1.6;resize:vertical}.practice-short-answer:focus{outline:2px solid #9ab69b;outline-offset:1px}.practice-guidance{display:block;color:var(--muted);font-size:10px;line-height:1.6;margin:5px 0 10px}.practice-question-top span{letter-spacing:.7px}
+
+/* Touch-friendly sorting activity */
+.sorting-exercise{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:9px;background:#fbfcf9}
+.sorting-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--green);font-size:9px;font-weight:700;letter-spacing:1px}
+.sorting-top small{color:var(--soft);font-size:10px;letter-spacing:0;font-weight:500}
+.sorting-exercise h4{margin:12px 0 6px;color:var(--ink);font:600 21px/1.3 'Newsreader',serif}
+.sorting-exercise>p{color:var(--muted);font-size:12px;line-height:1.7}
+.sorting-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.sorting-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:112px;padding:13px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);text-align:left;font:500 12px/1.6 'DM Sans',sans-serif}
+.sorting-card>span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#edf2e9;color:var(--green);font-size:10px;font-weight:700}
+.sorting-card small{margin-top:auto;color:var(--soft);font-size:9px}
+.sorting-card.active{border-color:#6e9476;box-shadow:0 0 0 2px #6e947622}
+.sorting-card.placed{background:#f5f8f2}
+.sorting-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sorting-targets button{display:flex;flex-direction:column;gap:5px;min-height:75px;padding:13px;border:1px dashed #9caf9d;border-radius:7px;background:#eef4eb;color:#315d43;text-align:left}
+.sorting-targets button:disabled{opacity:.6}
+.sorting-targets button b{font-size:12px}.sorting-targets button small{color:var(--muted);font-size:10px}
+.sorting-feedback{margin:14px 0;padding:11px 13px;border-radius:6px;background:#f8eee7;color:#8b5139;font-size:11px;line-height:1.6}
+.sorting-feedback.success{background:#eaf2e7;color:#315d43}
+.sorting-actions{margin-top:14px}.sorting-actions .primary,.sorting-actions .outline{min-height:40px}
+.sorting-card:focus-visible,.sorting-targets button:focus-visible{outline:3px solid #9fc5ad;outline-offset:2px}
+@media(max-width:600px){.sorting-exercise{padding:15px}.sorting-cards{grid-template-columns:1fr}.sorting-card{min-height:82px}.sorting-targets{grid-template-columns:1fr}.sorting-top{align-items:flex-start;flex-direction:column;gap:5px}}
