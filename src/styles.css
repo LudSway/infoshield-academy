@@ -524,3 +524,22 @@ main{margin-top:54px;margin-bottom:58px}
 .sorting-actions{margin-top:14px}.sorting-actions .primary,.sorting-actions .outline{min-height:40px}
 .sorting-card:focus-visible,.sorting-targets button:focus-visible{outline:3px solid #9fc5ad;outline-offset:2px}
 @media(max-width:600px){.sorting-exercise{padding:15px}.sorting-cards{grid-template-columns:1fr}.sorting-card{min-height:82px}.sorting-targets{grid-template-columns:1fr}.sorting-top{align-items:flex-start;flex-direction:column;gap:5px}}
+
+/* Matching and sequencing challenges */
+.match-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:16px 0}
+.match-terms,.match-definitions{display:flex;flex-direction:column;gap:8px}
+.match-term,.match-definition{min-height:62px;padding:11px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);text-align:left;font:500 11px/1.55 'DM Sans',sans-serif}
+.match-term{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.match-term b{font-size:12px}.match-term small{color:var(--soft);font-size:9px}
+.match-term.active{border-color:#6e9476;box-shadow:0 0 0 2px #6e947622}
+.match-term.matched{background:#edf4e9;border-color:#a6bba3}
+.match-definition:disabled{opacity:.45;background:#edf4e9}
+.sequence-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.sequence-options button{display:flex;align-items:center;gap:10px;min-height:66px;padding:11px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);text-align:left;font:500 11px/1.5 'DM Sans',sans-serif}
+.sequence-options button:disabled{opacity:.5;background:#f1f5ee}
+.sequence-options button span,.sequence-result>div span{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#edf2e9;color:var(--green);font-size:10px;font-weight:700}
+.sequence-result{padding:13px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.sequence-result>b{display:block;margin-bottom:9px;color:var(--ink);font-size:11px}
+.sequence-result>div{display:flex;align-items:center;gap:9px;padding:7px 0;color:var(--muted);font-size:11px;line-height:1.5}
+.sequence-result>small{color:var(--soft);font-size:10px}
+@media(max-width:600px){.match-layout,.sequence-options{grid-template-columns:1fr}.match-term,.match-definition{min-height:54px}}
