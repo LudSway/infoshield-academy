@@ -18,7 +18,9 @@ service cloud.firestore {
     request.resource.data.status == 'active';
    allow update: if superAdmin() ||
     (signedIn() && request.auth.uid == userId &&
-     request.resource.data.status == resource.data.status);
+     resource.data.status != 'disabled' &&
+     (request.resource.data.status == resource.data.status ||
+      (!('status' in resource.data) && request.resource.data.status == 'active')));
    allow delete: if superAdmin();
   }
   match /admins/{userId} {
