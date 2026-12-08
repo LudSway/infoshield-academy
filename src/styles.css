@@ -543,3 +543,21 @@ main{margin-top:54px;margin-bottom:58px}
 .sequence-result>div{display:flex;align-items:center;gap:9px;padding:7px 0;color:var(--muted);font-size:11px;line-height:1.5}
 .sequence-result>small{color:var(--soft);font-size:10px}
 @media(max-width:600px){.match-layout,.sequence-options{grid-template-columns:1fr}.match-term,.match-definition{min-height:54px}}
+
+
+/* Branching digital life simulations */
+.life-simulation{margin:22px 0 24px;padding:20px;border:1px solid #d7e2d5;border-radius:9px;background:#f3f6f0}
+.simulation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--green);font-size:9px;font-weight:700;letter-spacing:1px}
+.simulation-heading small{color:var(--soft);font-size:10px;font-weight:500;letter-spacing:0}
+.life-simulation>h4{margin:13px 0 7px;color:var(--ink);font:600 22px/1.3 'Newsreader',serif}
+.simulation-context{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}
+.simulation-progress{height:5px;margin:15px 0 18px;overflow:hidden;border-radius:8px;background:#dfe7dc}
+.simulation-progress span{display:block;height:100%;border-radius:8px;background:#739477;transition:width .2s ease}
+.simulation-question{display:block;margin:0 0 12px;color:var(--ink);font-size:13px;line-height:1.6}
+.simulation-feedback{margin:13px 0;padding:12px 14px;border-radius:7px;background:#f7eee7;color:#83523d;font-size:11px;line-height:1.7}
+.simulation-feedback.success{background:#e8f1e5;color:#315d43}
+.simulation-finish{padding:14px;border:1px solid #d7e5d2;border-radius:7px;background:#eaf2e7}
+.simulation-finish>b{color:#315d43;font-size:13px}
+.simulation-finish p{color:#52685a;font-size:11px;line-height:1.7}
+.life-simulation button:focus-visible{outline:3px solid #9fc5ad;outline-offset:2px}
+@media(max-width:600px){.life-simulation{padding:15px}.simulation-heading{align-items:flex-start;flex-direction:column;gap:5px}.life-simulation>h4{font-size:20px}}
