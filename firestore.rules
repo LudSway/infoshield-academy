@@ -30,7 +30,7 @@ service cloud.firestore {
    allow read: if resource.data.published == true || adminRole();
    allow create, update, delete: if adminRole();
   }
-  match /announcements/{announcementId} {
+  match /projectSubmissions/{submissionId} {\n   allow create, read: if signedIn() && request.resource.data.uid == request.auth.uid;\n   allow read: if adminRole();\n   allow update: if adminRole() || (signedIn() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid);\n   allow delete: if superAdmin();\n  }\n  match /announcements/{announcementId} {
    allow read: if resource.data.published == true || adminRole();
    allow create, update, delete: if adminRole();
   }
