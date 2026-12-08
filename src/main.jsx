@@ -12,6 +12,29 @@ const courses=[digitalWorldCourse,digitalSkillsCourse,...coreCourses,emergingCou
 import'./styles.css';
 
 const modes=[['read','Read','Aa'],['watch','Watch','▶'],['practise','Practise','✳'],['reflect','Reflect','✎']];
+function buildPracticeQuestions(lesson){
+ const base=[lesson.scenario,lesson.quiz].filter(Boolean);
+ const points=lesson.keyPoints||[];
+ const wrongOptions=[
+  'Skip the checks and act on the first impression.',
+  'Ignore the guidance and assume there is no risk.',
+  'Share information or take action without considering the consequences.'
+ ];
+ const prompts=[
+  'A real-life situation involves this topic. Which principle should guide your decision?',
+  'You are helping someone apply this lesson. What is the best advice to give?',
+  'Before taking action in this area, what should you remember most?'
+ ];
+ const extras=points.slice(0,3).map((point,index)=>{
+  const distractors=points.filter(p=>p!==point).slice(0,2);
+  while(distractors.length<2)distractors.push(wrongOptions[distractors.length]);
+  const options=[point,distractors[0],distractors[1],wrongOptions[index%wrongOptions.length]];
+  const shift=(index+((lesson.title||'').length%4))%4;
+  const rotated=options.map((_,i)=>options[(i+shift)%4]);
+  return {question:prompts[index]||prompts[0],options:rotated,answer:rotated.indexOf(point),explanation:'The best answer is: '+point+' This reflects one of the key principles explained in this lesson.'};
+ });
+ return [...base,...extras].slice(0,5);
+}
 function App(){
  const[user,setUser]=useState(null),[idleWarning,setIdleWarning]=useState(false),[idleSeconds,setIdleSeconds]=useState(60),[mode,setMode]=useState('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[done,setDone]=useState([]),[page,setPage]=useState('home'),[course,setCourse]=useState(null),[lessonNo,setLessonNo]=useState(0),[tab,setTab]=useState('read'),[choice,setChoice]=useState(null),[checked,setChecked]=useState(false),[reflection,setReflection]=useState(''),[toast,setToast]=useState(''),[preference,setPreference]=useState('blend'),[scenarioChoice,setScenarioChoice]=useState(null),[scenarioChecked,setScenarioChecked]=useState(false),[briefingOpen,setBriefingOpen]=useState(-1),[contentReviewed,setContentReviewed]=useState(false),[practiceAttempted,setPracticeAttempted]=useState(false),[practiceResponses,setPracticeResponses]=useState({});
  useEffect(()=>{if(!firebaseReady)return;return onAuthStateChanged(auth,async u=>{setUser(u);if(u){setError('');try{const s=await getDoc(doc(db,'users',u.uid));if(s.exists())setDone(s.data().done||[])}catch{setToast('Your account is signed in, but progress could not be loaded.')}}})},[]);
@@ -22,7 +45,7 @@ function App(){
  async function markDone(){if(!contentReviewed||!practiceAttempted){setToast('Complete the reading or video and attempt the practice exercise before finishing this lesson.');return;}const key=course.id+':'+lessonNo,next=[...new Set([...done,key])];setDone(next);if(user)try{await setDoc(doc(db,'users',user.uid),{email:user.email,done:next,updatedAt:serverTimestamp()},{merge:true})}catch{setToast('Progress saved for this session; cloud sync needs attention.')}setToast('Lesson marked complete. Keep going!')}
  function start(c){setCourse(c);setLessonNo(0);setChoice(null);setChecked(false);setScenarioChoice(null);setScenarioChecked(false);setReflection('');setContentReviewed(false);setPracticeAttempted(false);setPracticeResponses({});setTab('read');setPage('learn')}
  function selectLesson(i){if(i<course.lessons.length&&i>0&&!done.includes(course.id+':'+(i-1))){setToast('Complete the previous lesson to unlock this one.');return;}if(i===course.lessons.length&&!course.lessons.every((_,n)=>done.includes(course.id+':'+n))){setToast('Complete all lessons to unlock the course check.');return;}setLessonNo(i);setChoice(null);setChecked(false);setScenarioChoice(null);setScenarioChecked(false);setReflection('');setContentReviewed(false);setPracticeAttempted(false);setPracticeResponses({});setTab('read')}
- const current=course?.lessons[lessonNo],isQuiz=course&&lessonNo===course.lessons.length,quiz=course?.quiz,practiceQuestions=current?[current.scenario,current.quiz].filter(Boolean):[];
+ const current=course?.lessons[lessonNo],isQuiz=course&&lessonNo===course.lessons.length,quiz=course?.quiz,practiceQuestions=current?buildPracticeQuestions(current):[];
  function renderQuiz(){return <div className="quiz"><div className="lesson-kicker">COURSE KNOWLEDGE CHECK</div><h2>Bring it all together</h2><p className="muted">A quick check to help you review the key ideas from this course.</p><h3>{quiz.question}</h3>{quiz.options.map((o,i)=><button className={choice===i?'chosen':''} onClick={()=>{setChoice(i);setChecked(false)}} key={o}>{String.fromCharCode(65+i)}. {o}</button>)}{checked&&<p className="feedback">{choice===quiz.answer?'That’s correct!':'Not quite.'} {quiz.explanation}</p>}<button className="primary" disabled={choice===null} onClick={()=>setChecked(true)}>Check answer</button></div>}
  return <><header><a className="logo" href="#" onClick={()=>setPage('home')}><b>I</b><span>INFOSHIELD <em>ACADEMY</em><small>LEARN. PRACTICE. PROTECT.</small></span></a><nav><button onClick={()=>setPage('home')}>Explore courses</button><button onClick={()=>setPage('dashboard')}>My learning</button><button onClick={()=>setPage('threatwatch')}>Threat Watch</button></nav><div>{user?<><small>{user.email}</small> <button className="outline" onClick={()=>signOut(auth)}>Sign out</button></>:<button className="outline" onClick={()=>setPage('account')}>Sign in</button>}</div></header>
  {page==='home'&&<><section className="hero"><div><label>A FREE, PRACTICAL DIGITAL LEARNING ACADEMY</label><h1>Discover the digital world.<br/><i>Learn to navigate it safely.</i></h1><p>Start with the basics of the digital world, then build the knowledge and skills to use technology confidently and protect what matters.</p><button className="primary" onClick={()=>start(courses[0])}>Start learning →</button><span className="proof">Free to access · Learn at your own pace</span></div><div className="art"><div className="learning-preview"><div className="preview-top"><span className="preview-dot"></span><span>YOUR LEARNING SPACE</span><span className="preview-menu">•••</span></div><div className="preview-welcome"><small>WELCOME TO THE ACADEMY</small><strong>Knowledge is your<br/><i>first line of defence.</i></strong><span>Build confidence, one lesson at a time.</span></div><div className="preview-course"><div className="preview-course-icon">01</div><div><small>YOUR FIRST LEARNING PATH</small><b>Cybersecurity Foundations</b><span>6 lessons · Beginner</span></div><div className="preview-arrow">↗</div></div><div className="preview-bottom"><span><b>Read</b><small>clear explanations</small></span><span><b>Watch</b><small>video resources</small></span><span><b>Practise</b><small>realistic scenarios</small></span></div></div><div className="art-note">A safer digital world starts with you.</div></div></section>
