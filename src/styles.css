@@ -561,3 +561,21 @@ main{margin-top:54px;margin-bottom:58px}
 .simulation-finish p{color:#52685a;font-size:11px;line-height:1.7}
 .life-simulation button:focus-visible{outline:3px solid #9fc5ad;outline-offset:2px}
 @media(max-width:600px){.life-simulation{padding:15px}.simulation-heading{align-items:flex-start;flex-direction:column;gap:5px}.life-simulation>h4{font-size:20px}}
+
+/* Optional quick knowledge check for confident learners */
+.knowledge-shortcut{margin:14px 0 20px;padding:14px 17px;border:1px solid var(--line);border-radius:8px;background:#f7f8f4}
+.knowledge-shortcut>.text-action{font-weight:700}
+.knowledge-check{margin-top:12px;padding:18px;border:1px solid #dce5d9;border-radius:8px;background:#fffefa}
+.knowledge-check>h3{margin:7px 0;color:var(--ink);font:600 22px 'Newsreader',serif}
+.knowledge-check>p{color:var(--muted);font-size:12px;line-height:1.7}
+.knowledge-question{margin:16px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.knowledge-question>b{display:block;margin-bottom:10px;color:var(--ink);font-size:12px;line-height:1.6}
+.knowledge-question .scenario-options{margin:0}
+.knowledge-question>small{display:block;margin-top:9px;font-size:10px;line-height:1.65}
+.knowledge-correct{color:#315d43}.knowledge-review{color:#87543d}
+.knowledge-result,.knowledge-success{margin-top:15px;padding:14px;border-radius:7px;background:#f0f3ed}
+.knowledge-result>b,.knowledge-success>b{color:var(--green);font-size:13px}
+.knowledge-result p,.knowledge-success p{color:var(--muted);font-size:11px;line-height:1.7}
+.knowledge-success{background:#eaf2e7}
+.knowledge-success p{color:#52685a}
+@media(max-width:600px){.knowledge-check{padding:14px}.knowledge-shortcut{padding:12px}}
