@@ -6,8 +6,9 @@ import{auth,db,firebaseReady}from'./firebase';
 import{courses as coreCourses,future}from'./data/courses';
 import{emergingCourse}from'./data/emergingCourse';
 import{digitalWorldCourse}from'./data/digitalWorldCourse';
+import{digitalSkillsCourse}from'./data/digitalSkillsCourse';
 import{threatBriefings}from'./data/threatBriefings';
-const courses=[digitalWorldCourse,...coreCourses,emergingCourse];
+const courses=[digitalWorldCourse,digitalSkillsCourse,...coreCourses,emergingCourse];
 import'./styles.css';
 
 const modes=[['read','Read','Aa'],['watch','Watch','▶'],['practise','Practise','✳'],['reflect','Reflect','✎']];
