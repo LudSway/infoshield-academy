@@ -55,18 +55,44 @@ function buildPracticeQuestions(lesson){
  return questions;
 }
 function buildKnowledgeCheck(lesson,lessonNo){
- const points=lesson.keyPoints||[];
  const scenario=lesson.scenario||{};
- const base=[
-  {question:'Which statement best reflects an important idea in this lesson?',correct:points[0]||'Pause and check information before acting.',wrong:['The quickest response is always the safest.','Digital tools remove the need to protect information.']},
-  {question:'Which habit would help you apply what you have learned?',correct:points[1]||points[0]||'Use trusted information and protect personal details.',wrong:['Share private details whenever someone asks.','Assume every online request is genuine.']},
-  scenario.options?.length?{question:scenario.prompt||'What is the most responsible action in this situation?',options:scenario.options,answer:scenario.answer??0,explanation:scenario.explanation||'Choose the action that best protects people and information.'}:{question:'Which is another useful takeaway from this topic?',correct:points[2]||points[0]||'Think carefully before taking action.',wrong:['Ignore warning signs if a message looks familiar.','Forward information before checking whether it is accurate.']}
- ];
- return base.map((item,index)=>{
-  const options=item.options||[item.correct,...item.wrong];
+ const quiz=lesson.quiz||{};
+ const questions=[];
+ // These questions are intended to test what a learner already knows,
+ // so they must not depend on reading the lesson's explanations or key points.
+ if(scenario.options?.length){
+  questions.push({
+   question:scenario.prompt||'What is the safest response in this situation?',
+   options:scenario.options,
+   answer:scenario.answer??0,
+   explanation:scenario.explanation||'Choose the response that best protects people and information.'
+  });
+ }
+ if(quiz.question&&quiz.options?.length){
+  questions.push({
+   question:quiz.question,
+   options:quiz.options,
+   answer:quiz.answer??0,
+   explanation:quiz.explanation||'This question checks your existing understanding of the topic.'
+  });
+ }
+ const topic=lesson.title||'this topic';
+ questions.push({
+  question:'You are unsure what to do about '+topic.toLowerCase()+'. What is the best approach?',
+  options:[
+   'Pause, check the situation and seek guidance from a trusted source when needed',
+   'Choose the quickest option without checking',
+   'Assume the first information you see is correct',
+   'Share the situation widely before confirming the facts'
+  ],
+  answer:0,
+  explanation:'When you are unsure, pause and verify rather than rushing or spreading unconfirmed information.'
+ });
+ return questions.slice(0,3).map((item,index)=>{
+  const options=item.options||[];
   const shift=(lessonNo+index)%options.length;
   const rotated=options.map((_,i)=>options[(i+shift)%options.length]);
-  return {...item,options:rotated,answer:item.options?rotated.indexOf(options[item.answer]):rotated.indexOf(item.correct)};
+  return {...item,options:rotated,answer:rotated.indexOf(options[item.answer])};
  });
 }
 function App(){
