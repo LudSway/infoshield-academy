@@ -392,3 +392,15 @@ main{margin-top:54px;margin-bottom:58px}
 .video-pending b{font:600 19px 'Newsreader',serif}
 .video-pending p,.practice-complete{color:var(--muted);font-size:12px;line-height:1.75}
 .practice-complete{padding:11px 14px;border-radius:6px;background:#edf4eb;color:var(--green);font-weight:600}
+
+
+/* Inactivity session timeout warning */
+.idle-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(16,29,23,.62);backdrop-filter:blur(3px)}
+.idle-dialog{width:min(100%,430px);padding:34px 32px 30px;border:1px solid #dce5d9;border-radius:12px;background:#fbfcf9;text-align:center;box-shadow:0 24px 80px #07140d55}
+.idle-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 16px;border-radius:50%;background:#edf3e9;color:#315d43;font-size:26px}
+.idle-dialog>label{color:#54745d;font-size:9px;font-weight:700;letter-spacing:1.6px}
+.idle-dialog h2{margin:9px 0 10px;color:#24372d;font:600 29px/1.2 'Newsreader',serif}
+.idle-dialog p{margin:0 auto;color:#64766c;font-size:13px;line-height:1.75}
+.idle-countdown{margin:18px 0 13px;color:#315d43;font:600 42px/1 'DM Sans',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.idle-dialog>small{display:block;color:#7b8981;font-size:10px;line-height:1.6}
+@media(max-width:480px){.idle-dialog{padding:28px 20px}.idle-dialog h2{font-size:26px}}
