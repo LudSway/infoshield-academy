@@ -379,3 +379,16 @@ main{margin-top:54px;margin-bottom:58px}
 .term-list dd{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
 .activity-card{background:#f0f4ed;border-color:#dce5d9}
 @media(max-width:600px){.lesson-extra{padding:15px}.term-list{grid-template-columns:1fr;gap:8px}}
+
+
+/* Guided lesson progression and in-portal video */
+.format-tabs button:disabled{opacity:.42;cursor:not-allowed}
+.syllabus button:disabled{opacity:.42;cursor:not-allowed}
+.lesson-navigation button:disabled{opacity:.42;cursor:not-allowed}
+.lesson-bottom .primary:disabled{opacity:.45;cursor:not-allowed}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;margin:18px 0 22px;overflow:hidden;border-radius:9px;background:#17231d}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-pending{margin:18px 0;padding:22px;border:1px dashed var(--line);border-radius:8px;background:#fbfcf9}
+.video-pending b{font:600 19px 'Newsreader',serif}
+.video-pending p,.practice-complete{color:var(--muted);font-size:12px;line-height:1.75}
+.practice-complete{padding:11px 14px;border-radius:6px;background:#edf4eb;color:var(--green);font-weight:600}
