@@ -802,3 +802,13 @@ main{margin-top:54px;margin-bottom:58px}
  .home-journey-simple>div>span{padding:12px}
  .home-all-courses{margin:24px 0}
 }
+
+
+/* Returning learner welcome */
+.welcome-back-dialog{max-width:460px}
+.welcome-back-mark{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin:0 auto 12px;border-radius:50%;background:#e9f0e8;color:#45694d;font-size:22px}
+.welcome-back-dialog p{max-width:360px;margin-bottom:22px}
+.welcome-back-actions{display:grid;gap:10px;margin:0 0 16px}
+.welcome-back-actions button{width:100%;min-height:46px}
+.welcome-back-dialog>small{display:block}
+@media(max-width:480px){.welcome-back-dialog{padding:28px 20px}.welcome-back-actions{gap:8px}}
