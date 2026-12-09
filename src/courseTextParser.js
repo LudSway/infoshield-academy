@@ -8,7 +8,7 @@ function parseBlock(lines) {
   let current = null;
   for (const raw of lines) {
     const line = raw.trim();
-    const match = line.match(/^([A-Za-z ]+):\\s*(.*)$/);
+    const match = line.match(/^([A-Za-z ]+):\s*(.*)$/);
     const key = match?.[1]?.trim().toLowerCase();
     if (match && labels.has(key)) {
       current = { key, value: match[2] || '' };
@@ -23,11 +23,11 @@ function parseBlock(lines) {
       continue;
     }
     if (!current || !line) continue;
-    if (current.key === 'section') current.section.body += (current.section.body ? '\\n' : '') + line;
+    if (current.key === 'section') current.section.body += (current.section.body ? '\n' : '') + line;
     else if (['key points','scenario options','quiz options'].includes(current.key)) {
-      if (/^[-*•]\\s*/.test(line)) fields[current.key].push(line.replace(/^[-*•]\\s*/, ''));
+      if (/^[-*•]\s*/.test(line)) fields[current.key].push(line.replace(/^[-*•]\s*/, ''));
       else fields[current.key].push(line);
-    } else fields[current.key] = (fields[current.key] ? fields[current.key] + '\\n' : '') + line;
+    } else fields[current.key] = (fields[current.key] ? fields[current.key] + '\n' : '') + line;
   }
   return { fields, sections };
 }
@@ -44,17 +44,17 @@ function answerIndex(value, options) {
 }
 
 export function parseCourseText(source) {
-  const lines = String(source || '').replace(/\\r/g,'').split('\\n');
+  const lines = String(source || '').replace(/\r/g,'').split('\n');
   const lessonStarts = [];
-  lines.forEach((line,index) => { if (/^##\\s*Lesson\\s*:/i.test(line.trim())) lessonStarts.push(index); });
+  lines.forEach((line,index) => { if (/^##\s*Lesson\s*:/i.test(line.trim())) lessonStarts.push(index); });
   if (!lessonStarts.length) throw new Error('Add at least one lesson using a heading like: ## Lesson: Staying safe online');
   const header = parseBlock(lines.slice(0, lessonStarts[0])).fields;
-  const titleLine = lines.slice(0, lessonStarts[0]).find(line => /^#\\s*Course\\s*:/i.test(line.trim()));
-  const title = titleLine ? titleLine.trim().replace(/^#\\s*Course\\s*:/i,'').trim() : '';
+  const titleLine = lines.slice(0, lessonStarts[0]).find(line => /^#\s*Course\s*:/i.test(line.trim()));
+  const title = titleLine ? titleLine.trim().replace(/^#\s*Course\s*:/i,'').trim() : '';
   if (!title) throw new Error('Add a course title using: # Course: Your course title');
   const lessons = lessonStarts.map((start,index) => {
     const end = lessonStarts[index+1] ?? lines.length;
-    const heading = lines[start].trim().replace(/^##\\s*Lesson\\s*:/i,'').trim();
+    const heading = lines[start].trim().replace(/^##\s*Lesson\s*:/i,'').trim();
     if (!heading) throw new Error('Every lesson needs a title.');
     const {fields,sections} = parseBlock(lines.slice(start+1,end));
     const options = fields['scenario options'] || [];
@@ -151,5 +151,5 @@ export function formatCourseAsText(course) {
     if (lesson.reflection) out.push('Reflection:',lesson.reflection,'');
     if (lesson.videoSearch) out.push('Video:',lesson.videoSearch,'');
   });
-  return out.join('\\n');
+  return out.join('\n');
 }
