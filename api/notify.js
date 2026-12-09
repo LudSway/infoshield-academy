@@ -56,7 +56,7 @@ export default async function handler(req, res) {
         data: { announcementId },
         webpush: {
           notification: { icon: '/favicon.ico', tag: announcementId, renotify: false },
-          fcmOptions: { link: (process.env.APP_BASE_URL || 'https://infoshield-academy.vercel.app').replace(/\\/+$/, '') + '/' }
+          fcmOptions: { link: new URL('/', process.env.APP_BASE_URL || 'https://infoshield-academy.vercel.app').toString() }
         }
       });
       sent += response.successCount;
