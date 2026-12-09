@@ -30,6 +30,10 @@ service cloud.firestore {
    allow read: if resource.data.published == true || adminRole();
    allow create, update, delete: if adminRole();
   }
+  match /courseTombstones/{courseId} {
+   allow read: if true;
+   allow create, update, delete: if adminRole();
+  }
   match /learningContent/{contentId} {
    allow read: if signedIn();
    allow create, update, delete: if adminRole();
