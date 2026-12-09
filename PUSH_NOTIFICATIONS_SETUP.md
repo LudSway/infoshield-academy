@@ -13,6 +13,14 @@ Push notifications use Firebase Cloud Messaging (FCM). Learners must sign in and
 4. For the service account, use Firebase Console → Project settings → Service accounts → Generate new private key. Store the full JSON value securely in Vercel. Do not paste the private key into source code, GitHub, chat, or a learner-facing page.
 5. Redeploy the Vercel production project after adding the environment variables.
 
+## Firebase App Check (recommended before enforcement)
+
+1. In Firebase Console, open **App Check** and register the Academy web app with **reCAPTCHA Enterprise**.
+2. Copy the public site key and add it to Vercel as `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY` for Production and Preview.
+3. Redeploy. The client initializes App Check when this variable is present.
+4. Start in monitoring mode. Review legitimate traffic and app-check metrics before enabling enforcement for Firestore. Do not enforce until the production deployment has the site key and normal learner flows have been tested.
+5. Never expose service-account credentials or private keys in a `VITE_` variable.
+
 ## Firestore
 
 Publish the latest `firestore.rules` in Firebase Console → Firestore Database → Rules. The new nested rule allows a signed-in learner to register, refresh, and remove only their own browser push token.
