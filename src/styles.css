@@ -812,3 +812,7 @@ main{margin-top:54px;margin-bottom:58px}
 .welcome-back-actions button{width:100%;min-height:46px}
 .welcome-back-dialog>small{display:block}
 @media(max-width:480px){.welcome-back-dialog{padding:28px 20px}.welcome-back-actions{gap:8px}}
+
+/* Learner directory search */
+.admin-search{display:block;width:100%;max-width:460px;margin:16px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.admin-search:focus{outline:2px solid #78977d;outline-offset:2px}
