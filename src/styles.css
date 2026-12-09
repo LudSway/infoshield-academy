@@ -1025,3 +1025,14 @@ main{margin-top:54px;margin-bottom:58px}
 .ghana-artifact>b{display:inline-block;padding:6px 8px;border:1px solid #795c3b;border-radius:4px;color:#efc38b;font-size:8px;letter-spacing:.6px}
 .evidence-required{display:block;flex:1;align-self:center;margin-right:10px;color:#9db0b7;font-size:9px;line-height:1.5}
 @media(max-width:650px){.evidence-required{margin:0 0 8px}.decision-footer{display:flex;flex-direction:column}.decision-footer button{width:100%}.ghana-scene-meta{flex-direction:column;gap:5px}}
+
+
+/* Field-training progress briefing */
+.command-briefing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.command-briefing-grid article{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;min-width:0;padding:13px 15px;border:1px solid var(--cmd-line);border-radius:9px;background:linear-gradient(135deg,#172b36,#12232e)}
+.command-briefing-grid article small{grid-column:1/-1;color:var(--cmd-cyan);font-size:8px;font-weight:800;letter-spacing:1.1px}
+.command-briefing-grid article b{color:var(--cmd-ink);font-size:24px;line-height:1.1}
+.command-briefing-grid article span{max-width:170px;color:var(--cmd-muted);font-size:8px;line-height:1.5;text-align:right}
+.ai-case-rail>button small{color:#9eb4b6}
+.ai-case-rail>button:has(small:first-child){position:relative}
+@media(max-width:650px){.command-briefing-grid{grid-template-columns:1fr;gap:7px;margin-bottom:16px}.command-briefing-grid article{grid-template-columns:1fr auto;padding:10px 12px}.command-briefing-grid article small{grid-column:auto}.command-briefing-grid article b{font-size:20px}.command-briefing-grid article span{max-width:190px}}
