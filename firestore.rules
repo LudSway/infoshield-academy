@@ -34,8 +34,7 @@ service cloud.firestore {
    allow create, update, delete: if adminRole();
   }
   match /courseTombstones/{courseId} {
-   allow read: if true;
-   allow create, update, delete: if adminRole();
+   allow read, create, update, delete: if adminRole();
   }
   match /learningContent/{contentId} {
    allow read: if signedIn();
@@ -50,9 +49,23 @@ service cloud.firestore {
    allow update, delete: if false;
   }
   match /projectSubmissions/{submissionId} {
-   allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+   allow create: if signedIn() &&
+    request.resource.data.uid == request.auth.uid &&
+    request.resource.data.response is string &&
+    request.resource.data.response.size() >= 30 &&
+    request.resource.data.response.size() <= 5000 &&
+    request.resource.data.title is string &&
+    request.resource.data.title.size() <= 160 &&
+    request.resource.data.projectIndex is int;
    allow read: if signedIn() && (resource.data.uid == request.auth.uid || adminRole());
-   allow update: if adminRole() || (signedIn() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid);
+   allow update: if adminRole() ||
+    (signedIn() &&
+     resource.data.uid == request.auth.uid &&
+     request.resource.data.uid == request.auth.uid &&
+     request.resource.data.response is string &&
+     request.resource.data.response.size() >= 30 &&
+     request.resource.data.response.size() <= 5000 &&
+     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['response', 'submittedAt', 'status']));
    allow delete: if superAdmin();
   }
   match /announcements/{announcementId} {
