@@ -849,3 +849,46 @@ main{margin-top:54px;margin-bottom:58px}
 .admin-deleted-row b{font-size:11px}.admin-deleted-row small{margin-top:3px;color:var(--muted);font-size:10px}
 .admin-deleted-row .outline{flex:0 0 auto;padding:7px 9px;font-size:10px}
 @media(max-width:680px){.admin-course-delete{padding:7px 8px}.admin-deleted-row{align-items:flex-start;flex-direction:column}.admin-deleted-row .outline{width:100%}}
+
+
+/* Interactive Learning Hub activities */
+.scenario-inspector{margin:18px 0 20px;padding:15px;border:1px solid var(--line);border-radius:8px;background:#f5f6f1}
+.scenario-message-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--green-dark);font-size:9px;font-weight:700;letter-spacing:.7px}
+.scenario-message-head b{padding:5px 8px;border-radius:20px;background:#e5ecdf;font-size:9px;letter-spacing:0}
+.scenario-message-bubble{max-width:620px;padding:13px 15px;border-radius:4px 12px 12px 12px;background:#fffefa;color:var(--ink);font-size:12px;line-height:1.8;box-shadow:0 1px 2px #0000000a}
+.scenario-inspector>small{display:block;margin:14px 0 8px;color:var(--muted);font-size:10px}
+.scenario-clue-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.scenario-clue-buttons button{padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#fffefa;color:var(--ink);font-size:10px;font-weight:600}
+.scenario-clue-buttons button.inspected{border-color:var(--green);background:var(--green-pale);color:var(--green-dark)}
+.scenario-clue-detail{margin:8px 0 0;padding:9px 11px;border-left:3px solid var(--green);background:#fffefa;color:var(--muted);font-size:10px;line-height:1.7}
+.ai-lab{max-width:820px;margin:22px 0;padding:22px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.ai-lab-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ai-lab-top small{color:var(--green);font-size:9px;font-weight:700;letter-spacing:1px}
+.ai-lab-top h3{margin:7px 0 12px;font-size:19px}
+.ai-lab-top>span{padding:6px 9px;border-radius:4px;background:var(--green-pale);color:var(--green-dark);font-size:9px;font-weight:700}
+.ai-case-scene{padding:15px;border:1px dashed #b8c5b5;border-radius:7px;background:#f5f6f1}
+.ai-case-scene b{font-size:11px;color:var(--green-dark)}
+.ai-case-scene p{margin:7px 0 0;color:var(--ink);font-size:12px;line-height:1.8}
+.ai-lab h4{margin:18px 0 12px;font-size:13px}
+.ai-reference-title{margin:30px 0 8px;font-size:17px}
+.ai-topic{display:block;cursor:pointer}
+.ai-topic summary{list-style:none}
+.ai-topic summary::-webkit-details-marker{display:none}
+.ai-topic summary>span{color:var(--green);font-size:9px;font-weight:700;letter-spacing:1px}
+.ai-topic summary h3{margin:8px 0}
+.ai-topic summary small{color:var(--green-dark);font-size:10px}
+.ai-topic[open] summary{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.project-step-panel{margin:14px 0;padding:13px;border:1px solid var(--line);border-radius:7px;background:#f7f8f4}
+.project-step-heading{display:flex;justify-content:space-between;gap:10px;font-size:10px}
+.project-step-heading span{color:var(--green);font-weight:700}
+.project-step-track{height:5px;margin:9px 0 12px;overflow:hidden;border-radius:8px;background:#e4e9e1}
+.project-step-track i{display:block;height:100%;border-radius:8px;background:var(--green);transition:width .2s}
+.project-step{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-top:1px solid #e6e9e2;color:var(--ink);font-size:11px;line-height:1.6;cursor:pointer}
+.project-step input{width:15px;height:15px;margin:1px 0 0;accent-color:var(--green);flex:0 0 auto}
+.project-step.checked span{color:var(--muted);text-decoration:line-through}
+.project-note-label{display:block;margin-top:10px;color:var(--green-dark);font-size:10px;font-weight:700}
+.project-note-label textarea{display:block;width:100%;margin:7px 0 10px;padding:10px;border:1px solid var(--line);border-radius:5px;background:#fffefa;font:11px/1.6 'DM Sans',sans-serif;color:var(--ink)}
+.project-action-row{display:flex;flex-wrap:wrap;gap:8px}
+.project-action-row button:disabled{opacity:.4;cursor:not-allowed}
+.project-hint{display:block;margin-top:8px;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:600px){.scenario-inspector{padding:12px}.scenario-clue-buttons{display:grid;grid-template-columns:1fr}.ai-lab{padding:15px}.project-action-row{display:grid;grid-template-columns:1fr}.project-action-row button{width:100%}}
