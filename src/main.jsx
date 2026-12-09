@@ -109,22 +109,22 @@ function App(){
  const[courseCatalog,setCourseCatalog]=useState(baseCourses);const courses=courseCatalog;const[adminRole,setAdminRole]=useState(null);
  const[announcementFeed,setAnnouncementFeed]=useState([]),[readAnnouncementIds,setReadAnnouncementIds]=useState([]),[notificationsOpen,setNotificationsOpen]=useState(false),[user,setUser]=useState(null),[welcomeBack,setWelcomeBack]=useState(false),[idleWarning,setIdleWarning]=useState(false),[idleSeconds,setIdleSeconds]=useState(60),[mode,setMode]=useState('login'),[fullName,setFullName]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[done,setDone]=useState(()=>loadGuestProgress().done||[]),[weeklyChallengeCompletions,setWeeklyChallengeCompletions]=useState(()=>loadGuestProgress().weeklyChallengeCompletions||[]),[learningActivityDates,setLearningActivityDates]=useState(()=>loadGuestProgress().learningActivityDates||[]),[learningHubProgress,setLearningHubProgress]=useState(()=>loadGuestProgress().learningHubProgress||{}),[weeklyAnswer,setWeeklyAnswer]=useState(null),[weeklyChecked,setWeeklyChecked]=useState(false),[page,setPage]=useState('home'),[course,setCourse]=useState(null),[lessonNo,setLessonNo]=useState(0),[tab,setTab]=useState('read'),[choice,setChoice]=useState(null),[checked,setChecked]=useState(false),[reflection,setReflection]=useState(''),[toast,setToast]=useState(''),[preference,setPreference]=useState('blend'),[scenarioChoice,setScenarioChoice]=useState(null),[scenarioChecked,setScenarioChecked]=useState(false),[briefingOpen,setBriefingOpen]=useState(-1),[contentReviewed,setContentReviewed]=useState(false),[practiceAttempted,setPracticeAttempted]=useState(false),[practiceResponses,setPracticeResponses]=useState({}),[activityResponse,setActivityResponse]=useState(''),[activityCompleted,setActivityCompleted]=useState(false),[simulationStep,setSimulationStep]=useState(0),[simulationChoice,setSimulationChoice]=useState(null),[simulationChecked,setSimulationChecked]=useState(false),[simulationComplete,setSimulationComplete]=useState(false),[interactiveAnswers,setInteractiveAnswers]=useState({}),[interactiveSelected,setInteractiveSelected]=useState(null),[interactiveChecked,setInteractiveChecked]=useState(false),[interactiveOrder,setInteractiveOrder]=useState([]);const [knowledgeCheckOpen,setKnowledgeCheckOpen]=useState(false),[knowledgeResponses,setKnowledgeResponses]=useState({}),[knowledgeChecked,setKnowledgeChecked]=useState(false),[knowledgePassed,setKnowledgePassed]=useState(false);
  useEffect(()=>{
-  if(!user||!firebaseReady||page==='login'||page==='signup')return;
+  if(!user||!firebaseReady||page==='account'||page==='admin')return;
   let activeSince=document.visibilityState==='hidden'?null:Date.now();
   let activeMs=0;let saved=false;
   let sessionId='';
   try{sessionId=sessionStorage.getItem('infoshield_analytics_session')||('session-'+Date.now()+'-'+Math.random().toString(36).slice(2,9));sessionStorage.setItem('infoshield_analytics_session',sessionId);}catch{sessionId='session-'+Date.now();}
-  const pageNames={home:'Home',explore:'Courses & lessons',course:'Course overview',lesson:'Lesson',learningHub:'Learning Hub',threatWatch:'Threat Watch',profile:'My learning',simulator:'Cyber Safety Simulator'};
+  const pageNames={home:'Explore courses',learn:'Course learning',dashboard:'My learning',threatwatch:'Threat Watch',learninghub:'Learning Hub',account:'Account'};
   const pageName=pageNames[page]||String(page||'Unknown page').replace(/([A-Z])/g,' $1').replace(/^./,x=>x.toUpperCase());
   const lesson=course?.lessons?.[lessonNo];
-  const contentTitle=page==='lesson'?(lesson?.title||course?.title||'Lesson'):page==='course'?(course?.title||'Course'):pageName;
-  const slide=page==='lesson'?(modes.find(m=>m[0]===tab)?.[1]||tab):'';
+  const contentTitle=page==='learn'?(lesson?.title||course?.title||'Course lesson'):pageName;
+  const slide=page==='learn'?(modes.find(m=>m[0]===tab)?.[1]||tab):'';
   const record=async()=>{
    if(saved)return;saved=true;
    if(activeSince!==null){activeMs+=Math.max(0,Date.now()-activeSince);activeSince=null;}
    const seconds=Math.round(activeMs/1000);
    if(seconds<2)return;
-   try{await addDoc(collection(db,'learningAnalytics'),{uid:user.uid,sessionId,page:pageName,contentTitle,courseId:course?.id||null,lessonTitle:page==='lesson'?(lesson?.title||null):null,slide:slide||null,activeSeconds:Math.min(seconds,7200),recordedAt:serverTimestamp()});}catch{}
+   try{await addDoc(collection(db,'learningAnalytics'),{uid:user.uid,sessionId,page:pageName,contentTitle,courseId:course?.id||null,lessonTitle:page==='learn'?(lesson?.title||null):null,slide:slide||null,activeSeconds:Math.min(seconds,7200),recordedAt:serverTimestamp()});}catch{}
   };
   const onVisibility=()=>{if(document.visibilityState==='hidden'){if(activeSince!==null){activeMs+=Date.now()-activeSince;activeSince=null;}}else if(activeSince===null){activeSince=Date.now();}};
   document.addEventListener('visibilitychange',onVisibility);
