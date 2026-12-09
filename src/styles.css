@@ -816,3 +816,20 @@ main{margin-top:54px;margin-bottom:58px}
 /* Learner directory search */
 .admin-search{display:block;width:100%;max-width:460px;margin:16px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
 .admin-search:focus{outline:2px solid #78977d;outline-offset:2px}
+
+
+/* Plain-English course authoring */
+.course-editor-tabs{display:flex;gap:8px;margin:16px 0;border-bottom:1px solid var(--line)}
+.course-editor-tabs button{padding:10px 14px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.course-editor-tabs button.active{border-bottom-color:var(--green);color:var(--green-dark)}
+.course-format-help{padding:15px;margin:14px 0;border:1px solid var(--line);border-radius:9px;background:#f7f7f1}
+.course-format-help b{font-size:12px}.course-format-help p{margin:7px 0 12px;color:var(--muted);font-size:11px;line-height:1.75}
+.course-format-help code{padding:2px 4px;border-radius:4px;background:#e9eee6;color:var(--green-dark);font-size:10px}
+.course-plain-editor{display:block;width:100%;min-height:560px;padding:16px;border:1px solid var(--line);border-radius:9px;background:#fffefa;color:var(--ink);font:12px/1.8 'DM Sans',sans-serif;resize:vertical;white-space:pre-wrap}
+.course-plain-editor:focus{outline:2px solid #78977d;outline-offset:2px}
+.course-preview{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.course-preview>b{color:var(--green);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.course-preview h3{margin:8px 0;font-size:19px}.course-preview p{color:var(--muted);font-size:12px}
+.course-preview small,.course-preview li span{color:var(--muted);font-size:10px}
+.course-preview ol{padding-left:20px;line-height:1.9;font-size:12px}
+@media(max-width:680px){.course-editor-tabs button{flex:1;padding:10px 6px;font-size:11px}.course-plain-editor{min-height:440px;font-size:12px}.course-format-help{padding:12px}}
