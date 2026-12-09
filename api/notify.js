@@ -29,7 +29,20 @@ export default async function handler(req, res) {
       return res.status(403).json({ error: 'Administrator permission is required.' });
     }
 
-    const now = Date.now();\n    const rateRef = db.collection('apiRateLimits').doc(`notify-${decoded.uid}`);\n    const allowed = await db.runTransaction(async (tx) => {\n      const snap = await tx.get(rateRef);\n      const data = snap.exists ? snap.data() : {};\n      const windowStart = Number(data.windowStart || 0);\n      const count = windowStart > now - 60_000 ? Number(data.count || 0) : 0;\n      if (count >= 5) return false;\n      tx.set(rateRef, { windowStart: count ? windowStart : now, count: count + 1, updatedAt: new Date(now) });\n      return true;\n    });\n    if (!allowed) return res.status(429).json({ error: 'Too many notification requests. Please wait one minute and try again.' });\n\n    const announcementId = req.body?.announcementId;
+    const now = Date.now();
+    const rateRef = db.collection('apiRateLimits').doc(`notify-${decoded.uid}`);
+    const allowed = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(rateRef);
+      const data = snap.exists ? snap.data() : {};
+      const windowStart = Number(data.windowStart || 0);
+      const count = windowStart > now - 60_000 ? Number(data.count || 0) : 0;
+      if (count >= 5) return false;
+      tx.set(rateRef, { windowStart: count ? windowStart : now, count: count + 1, updatedAt: new Date(now) });
+      return true;
+    });
+    if (!allowed) return res.status(429).json({ error: 'Too many notification requests. Please wait one minute and try again.' });
+
+    const announcementId = req.body?.announcementId;
     if (typeof announcementId !== 'string' || !announcementId.trim()) {
       return res.status(400).json({ error: 'A valid announcement ID is required.' });
     }
