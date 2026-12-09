@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import{collection,deleteDoc,doc,getDoc,getDocs,serverTimestamp,setDoc,updateDoc,query,where}from'firebase/firestore';
+import{collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,serverTimestamp,setDoc,updateDoc,query,where}from'firebase/firestore';
 import{defaultScenarios}from'./AcademyFeatures';
 import{signOut}from'firebase/auth';
 import{auth,db,firebaseReady}from'./firebase';
@@ -12,7 +12,8 @@ export default function AdminPortal({user,courses,onExit}){
  const isSuper=role==='superadmin';
  useEffect(()=>{let live=true;async function loadRole(){if(!firebaseReady||!user){setRoleLoading(false);return;}try{const snap=await getDoc(doc(db,'admins',user.uid));if(live&&snap.exists())setRole(snap.data().role||null);}catch{if(live)setNotice('Could not verify administrator access.');}finally{if(live)setRoleLoading(false);}}loadRole();return()=>{live=false}},[user]);
  useEffect(()=>{if(!role)return;let live=true;(async()=>{try{const[courseSnap,announcementSnap]=await Promise.all([getDocs(collection(db,'managedCourses')),getDocs(collection(db,'announcements'))]);if(!live)return;setManaged(courseSnap.docs.map(d=>({id:d.id,...d.data()})));setAnnouncements(announcementSnap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));}catch{if(live)setNotice('Some management data could not be loaded. Check Firestore rules.');}})();return()=>{live=false}},[role]);
- useEffect(()=>{if(!isSuper)return;let live=true;(async()=>{try{const snap=await getDocs(collection(db,'users'));if(live)setUsers(snap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(a.email||'').localeCompare(b.email||'')));}catch{if(live)setNotice('Learner records could not be loaded. Check administrator permissions.');}})();return()=>{live=false}},[isSuper]);
+ useEffect(()=>{if(!isSuper)return;return onSnapshot(collection(db,'users'),snap=>setUsers(snap.docs.map(d=>({uid:d.id,...d.data()})).sort((a,b)=>(a.email||'').localeCompare(b.email||''))),()=>setNotice('Learner records could not be loaded. Check administrator permissions.'));},[isSuper]);
+ useEffect(()=>{if(tab!=='submissions'||!role)return;return onSnapshot(collection(db,'projectSubmissions'),snap=>setSubmissions(snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0))),()=>setNotice('Project submissions could not be loaded. Check administrator permissions.'));},[tab,role]);
  const allCourses=useMemo(()=>{const map=new Map(courses.map(c=>[c.id,c]));managed.forEach(c=>map.set(c.id,{...map.get(c.id),...c}));return [...map.values()]},[courses,managed]);
  useEffect(()=>{const selected=allCourses.find(c=>c.id===selectedId)||allCourses[0];if(selected){setSelectedId(selected.id);setEditor(pretty(selected));}},[selectedId,allCourses]);
  const activeUsers=users.filter(u=>u.status!=='disabled').length;
