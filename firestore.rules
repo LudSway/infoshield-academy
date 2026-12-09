@@ -41,6 +41,14 @@ service cloud.firestore {
    allow read: if signedIn();
    allow create, update, delete: if adminRole();
   }
+  match /learningAnalytics/{eventId} {
+   allow create: if signedIn() && request.resource.data.uid == request.auth.uid &&
+    request.resource.data.activeSeconds is int &&
+    request.resource.data.activeSeconds >= 0 &&
+    request.resource.data.activeSeconds <= 7200;
+   allow read: if adminRole();
+   allow update, delete: if false;
+  }
   match /projectSubmissions/{submissionId} {
    allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
    allow read: if signedIn() && (resource.data.uid == request.auth.uid || adminRole());
