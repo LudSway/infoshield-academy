@@ -131,3 +131,25 @@ Reflection:
 What would help you pause and verify before responding next time?
 
 Video: How to recognise suspicious messages`;
+
+export function formatCourseAsText(course) {
+  const out = [
+    '# Course: ' + (course.title || ''),
+    'Description: ' + (course.desc || ''),
+    'Category: ' + (course.category || 'Digital Skills'),
+    'Level: ' + (course.level || 'BEGINNER'),
+    'Duration: ' + (course.duration || '2–3 hours'), ''
+  ];
+  (course.lessons || []).forEach((lesson,index) => {
+    out.push('## Lesson: ' + (lesson.title || 'Lesson ' + (index+1)), '');
+    if (lesson.intro) out.push('Introduction:',lesson.intro,'');
+    (lesson.read || []).forEach(section => out.push('Section: ' + (section.heading || 'Lesson section'),section.body || '',''));
+    if (lesson.keyPoints?.length) out.push('Key points:',...lesson.keyPoints.map(x=>'- '+x),'');
+    if (lesson.scenario) out.push('Scenario question: '+lesson.scenario.prompt,'Scenario options:',...lesson.scenario.options.map((x,i)=>'- '+x),'Scenario answer: '+String.fromCharCode(65+(lesson.scenario.answer||0)),'Scenario explanation: '+(lesson.scenario.explanation||''),'');
+    if (lesson.quiz) out.push('Quiz question: '+lesson.quiz.question,'Quiz options:',...lesson.quiz.options.map((x,i)=>'- '+x),'Quiz answer: '+String.fromCharCode(65+(lesson.quiz.answer||0)),'Quiz explanation: '+(lesson.quiz.explanation||''),'');
+    if (lesson.activity) out.push('Activity:',lesson.activity,'');
+    if (lesson.reflection) out.push('Reflection:',lesson.reflection,'');
+    if (lesson.videoSearch) out.push('Video:',lesson.videoSearch,'');
+  });
+  return out.join('\\n');
+}
