@@ -1036,3 +1036,18 @@ main{margin-top:54px;margin-bottom:58px}
 .ai-case-rail>button small{color:#9eb4b6}
 .ai-case-rail>button:has(small:first-child){position:relative}
 @media(max-width:650px){.command-briefing-grid{grid-template-columns:1fr;gap:7px;margin-bottom:16px}.command-briefing-grid article{grid-template-columns:1fr auto;padding:10px 12px}.command-briefing-grid article small{grid-column:auto}.command-briefing-grid article b{font-size:20px}.command-briefing-grid article span{max-width:190px}}
+
+/* Ghana MoMo reversal incident timeline */
+.momo-timeline{margin:18px 0;padding:16px;border:1px solid rgba(105,190,174,.28);border-radius:12px;background:linear-gradient(145deg,rgba(14,39,48,.96),rgba(11,27,36,.98))}
+.momo-timeline .evidence-head{margin-bottom:13px}
+.momo-timeline-events{display:grid;gap:9px}
+.momo-timeline-events article{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:12px;border:1px solid rgba(151,183,183,.16);border-radius:9px;background:rgba(255,255,255,.025);opacity:.88}
+.momo-timeline-events article.current{border-color:rgba(91,205,177,.65);background:rgba(44,131,113,.13);opacity:1}
+.momo-timeline-events article>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(116,183,177,.14);color:#a4ded1;font-size:11px;font-weight:800}
+.momo-timeline-events article div{display:grid;gap:4px}
+.momo-timeline-events article small{color:#79cbb8;font-size:9px;font-weight:800;letter-spacing:1px}
+.momo-timeline-events article b{color:#edf5f2;font-size:13px}
+.momo-timeline-events article p{margin:0;color:#b5c7c8;font-size:12px;line-height:1.55}
+.momo-timeline>.command-secondary{margin-top:12px}
+.momo-timeline-conclusion{margin:12px 0 0;padding:11px;border-left:3px solid #68c6ad;background:rgba(77,168,143,.1);color:#d3e8e2;font-size:12px;line-height:1.55}
+@media(max-width:600px){.momo-timeline{padding:12px;margin:13px 0}.momo-timeline-events article{grid-template-columns:26px 1fr;padding:10px}.momo-timeline-events article>span{width:24px;height:24px}}
