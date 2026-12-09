@@ -833,3 +833,19 @@ main{margin-top:54px;margin-bottom:58px}
 .course-preview small,.course-preview li span{color:var(--muted);font-size:10px}
 .course-preview ol{padding-left:20px;line-height:1.9;font-size:12px}
 @media(max-width:680px){.course-editor-tabs button{flex:1;padding:10px 6px;font-size:11px}.course-plain-editor{min-height:440px;font-size:12px}.course-format-help{padding:12px}}
+
+
+/* Course library deletion and recovery controls */
+.admin-course-row{display:flex;align-items:stretch;gap:6px;border-top:1px solid var(--line)}
+.admin-course-row .admin-course-item{flex:1;min-width:0;border-top:0}
+.admin-course-row.selected{background:var(--green-pale)}
+.admin-course-row.selected .admin-course-item{background:transparent}
+.admin-course-delete{align-self:center;flex:0 0 auto;padding:7px 9px;border:1px solid #e6d5d0;border-radius:6px;background:transparent;color:#92584c;font:600 10px 'DM Sans',sans-serif;cursor:pointer}
+.admin-course-delete:hover{background:#fbefeb}
+.admin-deleted-courses{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.admin-deleted-courses summary{cursor:pointer;color:var(--muted);font-size:11px;font-weight:700}
+.admin-deleted-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.admin-deleted-row b,.admin-deleted-row small{display:block}
+.admin-deleted-row b{font-size:11px}.admin-deleted-row small{margin-top:3px;color:var(--muted);font-size:10px}
+.admin-deleted-row .outline{flex:0 0 auto;padding:7px 9px;font-size:10px}
+@media(max-width:680px){.admin-course-delete{padding:7px 8px}.admin-deleted-row{align-items:flex-start;flex-direction:column}.admin-deleted-row .outline{width:100%}}
