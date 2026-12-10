@@ -149,20 +149,20 @@ function App(){
   if(!user){setToast('Sign in to save and download your certificate.');return;}
   const eligible=programme?completedCourses.length===courses.length:course&&course.lessons.every((_,i)=>done.includes(course.id+':'+i));
   if(!eligible){setToast('Complete all required lessons before issuing this certificate.');return;}
+  const win=window.open('','_blank');
+  if(!win){setToast('Allow pop-ups for Infoshield Academy to open your certificate.');return;}
+  win.opener=null;
   const key=programme?'programme':course.id;
   let record=certificateRecords[key];
   if(!record){
    record={certificateId:'INF-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase(),issuedAt:new Date().toISOString(),courseId:key};
    const next={...certificateRecords,[key]:record};
    try{await setDoc(doc(db,'users',user.uid),{courseCertificates:next,updatedAt:serverTimestamp()},{merge:true});setCertificateRecords(next);}
-   catch{setToast('Your certificate could not be saved. Please try again.');return;}
+   catch{win.close();setToast('Your certificate could not be saved. Please try again.');return;}
   }
   const learnerName=(user.displayName||user.email||'Infoshield Academy Learner').replace(/[<>&"']/g,ch=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[ch]));
   const title=programme?'Infoshield Academy Learning Programme':course.title;
   const date=new Date(record.issuedAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  const win=window.open('','_blank');
-  if(!win){setToast('Allow pop-ups for Infoshield Academy to open your certificate.');return;}
-  win.opener=null;
   win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Certificate - ${title.replace(/[<>&"]/g,'')}</title><style>
   *{box-sizing:border-box}body{margin:0;padding:34px;background:#f3f5f1;color:#183b32;font-family:Georgia,serif}.certificate{max-width:960px;min-height:650px;margin:20px auto;padding:58px 64px;border:12px double #3c765d;background:#fffefa;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.brand{font:700 16px Arial,sans-serif;letter-spacing:5px;color:#28634e}.eyebrow{margin-top:38px;font:700 12px Arial,sans-serif;letter-spacing:4px;color:#9b7936}.heading{font-size:42px;margin:14px 0 22px}.presented{font:16px Arial,sans-serif;color:#65776d}.name{font-size:38px;color:#245f4a;margin:20px 0;border-bottom:1px solid #c9d8cc;padding:0 24px 14px;min-width:65%}.description{font:17px/1.7 Arial,sans-serif;max-width:690px}.course{font-size:27px;margin:12px 0 26px;color:#245f4a}.meta{font:12px Arial,sans-serif;color:#65776d;line-height:2}.seal{margin-top:22px;border:2px solid #b18b43;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;color:#9b7936;font:700 25px Arial}.foot{margin-top:20px;font:11px Arial,sans-serif;color:#65776d}@media print{body{padding:0;background:white}.certificate{margin:0 auto;min-height:96vh;break-inside:avoid}@page{size:A4 landscape;margin:8mm}}@media(max-width:700px){body{padding:8px}.certificate{padding:28px 18px;min-height:540px}.heading{font-size:30px}.name{font-size:27px}.course{font-size:21px}}
   </style></head><body><main class="certificate"><div class="brand">INFOSHIELD ACADEMY</div><div class="eyebrow">CERTIFICATE OF COMPLETION</div><h1 class="heading">This certificate is presented to</h1><div class="name">${learnerName}</div><p class="description">In recognition of successfully completing</p><h2 class="course">${title.replace(/[<>&"]/g,'')}</h2><p class="description">and demonstrating commitment to learning, practising and building safer digital habits.</p><div class="meta">Date awarded: ${date}<br>Certificate reference: ${record.certificateId}</div><div class="seal">IA</div><div class="foot">An Infoshield Academy learning achievement · Certificate of completion, not a professional licence or external accreditation.</div></main><script>window.onload=()=>setTimeout(()=>window.print(),400)</script></body></html>`);
