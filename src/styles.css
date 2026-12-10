@@ -1381,3 +1381,47 @@ main{margin-top:54px;margin-bottom:58px}
 .completion-back{display:block;margin:22px auto 12px;padding:8px;border:0;background:transparent;color:#28634e;text-decoration:underline;cursor:pointer;font:inherit}
 .completion-note{display:block;max-width:620px;margin:0 auto;color:#839087;font-size:10px;line-height:1.6}
 @media(max-width:680px){.course-completion{padding:28px 17px;border-radius:17px}.completion-awards,.completion-certificate{align-items:flex-start;flex-wrap:wrap;padding:15px}.completion-certificate .primary,.completion-certificate .outline{width:100%}.completion-next{align-items:stretch;flex-direction:column;padding:20px}.completion-actions{min-width:0}.completion-actions button{width:100%}}
+
+/* Distinct identity for each course completion */
+.course-completion{--finish-accent:#28634e;--finish-soft:#eaf2eb;--finish-line:#dce8df;--finish-glow:rgba(120,174,146,.18)}
+.course-theme-digital-world{--finish-accent:#176b9a;--finish-soft:#e5f3fb;--finish-line:#c9e3f1;--finish-glow:rgba(63,159,208,.2)}
+.course-theme-digital-skills{--finish-accent:#087f78;--finish-soft:#e3f5f1;--finish-line:#c5e8df;--finish-glow:rgba(47,173,151,.2)}
+.course-theme-basics{--finish-accent:#28634e;--finish-soft:#eaf2eb;--finish-line:#d0e3d4;--finish-glow:rgba(120,174,146,.18)}
+.course-theme-phishing{--finish-accent:#a96613;--finish-soft:#fff3dc;--finish-line:#f0dfbd;--finish-glow:rgba(227,169,71,.2)}
+.course-theme-operations{--finish-accent:#414b9a;--finish-soft:#eceeff;--finish-line:#d8dcfa;--finish-glow:rgba(112,124,210,.2)}
+.course-theme-emerging-ai{--finish-accent:#7645a8;--finish-soft:#f3eafd;--finish-line:#e4d4f4;--finish-glow:rgba(166,116,215,.2)}
+.course-completion[class*="course-theme-"]{border-color:var(--finish-line);background:radial-gradient(ellipse at 50% 0%,var(--finish-glow),transparent 54%),linear-gradient(145deg,#fffefa 0%,var(--finish-soft) 100%)}
+.course-theme-digital-world .completion-emblem,.course-theme-digital-skills .completion-emblem,.course-theme-basics .completion-emblem,.course-theme-phishing .completion-emblem,.course-theme-operations .completion-emblem,.course-theme-emerging-ai .completion-emblem{border-color:var(--finish-accent);color:var(--finish-accent);outline-color:var(--finish-glow)}
+.course-completion[class*="course-theme-"] .completion-kicker,.course-completion[class*="course-theme-"] .completion-course-title{color:var(--finish-accent)}
+.course-completion[class*="course-theme-"] .completion-award-icon,.course-completion[class*="course-theme-"] .completion-certificate-icon{background:var(--finish-soft);color:var(--finish-accent)}
+.course-completion[class*="course-theme-"] .completion-earned{color:var(--finish-accent)}
+.course-completion[class*="course-theme-"] .completion-next{background:var(--finish-soft);border:1px solid var(--finish-line)}
+.course-completion[class*="course-theme-"] .completion-actions .primary{background:var(--finish-accent);border-color:var(--finish-accent)}
+/* Full-programme celebration: deliberately more vibrant and distinctive */
+.programme-completion{border:1px solid #d7c28b;background:radial-gradient(ellipse at 50% -10%,rgba(242,202,99,.35),transparent 48%),radial-gradient(ellipse at 0% 100%,rgba(41,112,91,.16),transparent 40%),linear-gradient(145deg,#102f35 0%,#174b43 52%,#1d394b 100%);color:#fff;box-shadow:0 24px 70px rgba(13,45,47,.22)}
+.programme-sparkles{color:#f5d77c;font-size:25px;letter-spacing:7px;margin-bottom:12px;animation:programmeSparkle 2.8s ease-in-out infinite}
+.programme-emblem{display:grid;place-items:center;width:104px;height:104px;margin:0 auto 22px;border:2px solid #f2d27b;border-radius:50%;outline:8px solid rgba(242,210,123,.13);background:linear-gradient(145deg,#f7e7ad,#d4a93f);font-size:48px;box-shadow:0 0 45px rgba(242,210,123,.22)}
+.programme-completion .completion-kicker{color:#f2d27b}
+.programme-completion>h2{margin:14px 0;color:#fff;font-size:clamp(34px,5vw,52px);letter-spacing:-1.5px}
+.programme-lead{color:#dce9e4;font-size:18px;margin:10px 0 18px}
+.programme-ribbon{display:inline-block;padding:9px 18px;border:1px solid rgba(244,216,139,.55);border-radius:999px;background:rgba(242,210,123,.12);color:#f5dc91;font-size:10px;font-weight:800;letter-spacing:2px}
+.programme-title{max-width:720px;margin:20px auto 12px;color:#f8df9a;font-size:clamp(23px,3.4vw,34px)}
+.programme-completion .completion-copy{color:#d5e4de}
+.programme-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:650px;margin:28px auto}
+.programme-stats>div{padding:18px 10px;border:1px solid rgba(245,220,145,.27);border-radius:15px;background:rgba(255,255,255,.07)}
+.programme-stats b{display:block;color:#f6d982;font-size:30px}
+.programme-stats span{display:block;margin-top:5px;color:#dce9e4;font-size:9px;font-weight:700;letter-spacing:1.2px}
+.programme-completion .completion-awards,.programme-completion .completion-certificate{border-color:rgba(245,220,145,.3);background:rgba(255,255,255,.09);color:#fff}
+.programme-completion .completion-awards b,.programme-completion .completion-certificate b{color:#fff}
+.programme-completion .completion-awards span,.programme-completion .completion-certificate span{color:#d7e5df}
+.programme-completion .completion-award-icon,.programme-completion .completion-certificate-icon{background:rgba(242,210,123,.16);color:#f6d982}
+.programme-completion .completion-earned{color:#f6d982}
+.programme-button{padding:12px 17px;border:1px solid #e6c66e;border-radius:10px;background:linear-gradient(135deg,#f3d98f,#d9b451);color:#193b37;font-weight:800;cursor:pointer}
+.programme-button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.programme-next{border:1px solid rgba(245,220,145,.3);background:rgba(255,255,255,.09);color:#fff}
+.programme-next h3{color:#f8df9a}
+.programme-next p{color:#d5e4de}
+.programme-completion .completion-actions .outline{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.programme-completion .completion-note{margin-top:25px;color:#b9ccc4}
+@keyframes programmeSparkle{0%,100%{opacity:.65;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@media(max-width:680px){.programme-stats{gap:7px}.programme-stats>div{padding:13px 5px}.programme-stats b{font-size:24px}.programme-stats span{font-size:8px;letter-spacing:.5px}.programme-certificate .programme-button{width:100%}.programme-emblem{width:86px;height:86px;font-size:40px}}
