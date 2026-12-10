@@ -15,6 +15,8 @@ export default async function handler(req,res){
   const app=adminApp(),auth=getAuth(app),db=getFirestore(app),decoded=await auth.verifyIdToken(match[1]);
   const body=req.body||{},courseId=body.courseId,courseTitle=body.courseTitle,lessonIds=body.lessonIds,kind=body.kind==='programme'?'programme':'course';
   if(typeof courseId!=='string'||!courseId||typeof courseTitle!=='string'||!courseTitle||!Array.isArray(lessonIds)||!lessonIds.length||lessonIds.length>250||lessonIds.some(x=>typeof x!=='string'||x.length>180))return res.status(400).json({error:'The certificate request is incomplete.'});
+  if(kind==='course'&&(courseId==='programme'||lessonIds.some((id,index)=>id!==courseId+':'+index)))return res.status(400).json({error:'The course completion reference is invalid.'});
+  if(kind==='programme'&&courseId!=='programme')return res.status(400).json({error:'The programme certificate reference is invalid.'});
   const userRef=db.collection('users').doc(decoded.uid),userSnap=await userRef.get();if(!userSnap.exists||userSnap.data().status==='disabled')return res.status(403).json({error:'This learner account cannot receive a certificate.'});
   const completed=new Set(Array.isArray(userSnap.data().done)?userSnap.data().done:[]);if(!lessonIds.every(id=>completed.has(id)))return res.status(403).json({error:'The Academy progress record does not show all required lessons as complete yet.'});
   const learnerName=String(userSnap.data().displayName||decoded.name||decoded.email||'Infoshield Academy Learner').slice(0,160);
