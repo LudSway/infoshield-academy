@@ -1066,3 +1066,18 @@ main{margin-top:54px;margin-bottom:58px}
   .academy-command > .command-hero > div:first-child{display:block}
   .academy-command > .command-hero .command-status{display:inline-block;margin-top:15px}
 }
+
+
+/* Post-course learner journey */
+.post-course-journey{margin:30px 0;padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.post-course-journey>.muted{max-width:760px;line-height:1.7}
+.post-course-steps{display:grid;gap:0;margin-top:18px}
+.post-course-steps article{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.journey-number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:white;font-size:12px;font-weight:800}
+.post-course-steps article b,.post-course-steps article small,.post-course-steps article em{display:block}
+.post-course-steps article b{font-size:14px}
+.post-course-steps article small{max-width:620px;margin-top:5px;color:var(--soft);font-size:12px;line-height:1.6}
+.post-course-steps article em{margin-top:6px;color:var(--green);font-size:11px;font-style:normal;font-weight:700}
+.post-course-steps button{white-space:nowrap}
+.journey-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:11px;line-height:1.6}
+@media(max-width:680px){.post-course-journey{padding:18px}.post-course-steps article{grid-template-columns:34px minmax(0,1fr);gap:11px}.post-course-steps article button{grid-column:2;justify-self:start;margin-top:5px}.post-course-steps article small{font-size:11px}}
