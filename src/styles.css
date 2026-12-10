@@ -1349,3 +1349,7 @@ main{margin-top:54px;margin-bottom:58px}
 .lesson-next-step p{margin:0 0 14px;color:#53675d;line-height:1.6}
 .lesson-next-step .primary{margin-top:2px}
 @media(max-width:600px){.lesson-next-step{padding:16px;gap:11px}.lesson-next-step h3{font-size:17px}.lesson-next-step .primary{width:100%;white-space:normal}}
+
+
+/* Super Admin course quality-assurance preview */
+.course-preview-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px;padding:18px 20px;border:1px solid #d9b66d;border-radius:14px;background:#fff8e8}.course-preview-banner b{display:block;color:#76551b;font-size:12px;letter-spacing:1.1px}.course-preview-banner p{margin:6px 0 0;color:#66583d;line-height:1.5}.course-preview-banner .outline{flex-shrink:0}.admin-preview-course-list{display:grid;gap:12px;margin-top:18px}.admin-preview-course{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;border:1px solid var(--line,#e2e8e4);border-radius:13px;background:var(--surface,#fff)}.admin-preview-course h3{margin:6px 0;font-size:18px}.admin-preview-course p{margin:0;color:var(--muted,#66756d);font-size:13px}.admin-preview-course .primary{flex-shrink:0}@media(max-width:640px){.course-preview-banner,.admin-preview-course{align-items:stretch;flex-direction:column}.course-preview-banner .outline,.admin-preview-course .primary{width:100%}}
