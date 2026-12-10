@@ -15,7 +15,8 @@ service cloud.firestore {
   match /users/{userId} {
    allow read: if signedIn() && (request.auth.uid == userId || adminRole());
    allow create: if signedIn() && request.auth.uid == userId &&
-    request.resource.data.status == 'active';
+    request.resource.data.status == 'active' &&
+    !request.resource.data.keys().hasAny(['courseCertificates']);
    allow update: if superAdmin() ||
     (signedIn() && request.auth.uid == userId &&
      resource.data.get('status', 'active') != 'disabled' &&
