@@ -1081,3 +1081,18 @@ main{margin-top:54px;margin-bottom:58px}
 .post-course-steps button{white-space:nowrap}
 .journey-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:11px;line-height:1.6}
 @media(max-width:680px){.post-course-journey{padding:18px}.post-course-steps article{grid-template-columns:34px minmax(0,1fr);gap:11px}.post-course-steps article button{grid-column:2;justify-self:start;margin-top:5px}.post-course-steps article small{font-size:11px}}
+
+
+/* Practical project review states */
+.project-review-status{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:12px}
+.project-review-status b{color:var(--soft)}
+.project-review-status.approved{border-color:#2f9b68;background:rgba(47,155,104,.08)}
+.project-review-status.approved b{color:#238252}
+.project-review-status p{margin:7px 0 0;line-height:1.6}
+.project-review-status small{display:block;margin-top:6px;color:var(--soft)}
+.project-award-panel{display:flex;align-items:center;gap:14px;margin-top:22px;padding:18px;border:1px solid #c39b42;border-radius:12px;background:rgba(195,155,66,.08)}
+.project-award-panel>span{font-size:30px;color:#b58a2e}
+.project-award-panel b{display:block}
+.project-award-panel p{margin:5px 0 0;color:var(--soft);font-size:12px;line-height:1.5}
+.submission-review-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){.submission-review-actions>*{flex:1}}
