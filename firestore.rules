@@ -65,7 +65,12 @@ service cloud.firestore {
      request.resource.data.response is string &&
      request.resource.data.response.size() >= 30 &&
      request.resource.data.response.size() <= 5000 &&
-     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['response', 'submittedAt', 'status']));
+     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['response', 'submittedAt']));
+   allow delete: if superAdmin();
+  }
+  match /practicalAwards/{userId} {
+   allow read: if signedIn() && (request.auth.uid == userId || adminRole());
+   allow create, update: if adminRole();
    allow delete: if superAdmin();
   }
   match /announcements/{announcementId} {
