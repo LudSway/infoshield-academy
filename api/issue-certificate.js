@@ -26,9 +26,10 @@ export default async function handler(req,res){
    'operations':{title:'Security Operations & Incident Response',lessonCount:4},
    'emerging-ai':{title:'Emerging Threats & AI Security',lessonCount:6}
   };
-  const managedSnap=await db.collection('managedCourses').get();
+  const [managedSnap,tombstoneSnap]=await Promise.all([db.collection('managedCourses').get(),db.collection('courseTombstones').get()]);
   const managedCourses=managedSnap.docs.filter(d=>d.data().published===true&&Array.isArray(d.data().lessons)).map(d=>({id:d.id,title:d.data().title,lessonCount:d.data().lessons.length}));
-  const catalogue=[...Object.entries(staticCourses).map(([id,v])=>({id,...v})),...managedCourses.filter(c=>!staticCourses[c.id])];
+  const managedById=new Map(managedCourses.map(c=>[c.id,c])),deletedIds=new Set(tombstoneSnap.docs.map(d=>d.id));
+  const catalogue=[...Object.entries(staticCourses).filter(([id])=>!deletedIds.has(id)).map(([id,v])=>managedById.get(id)||({id,...v})),...managedCourses.filter(c=>!staticCourses[c.id]&&!deletedIds.has(c.id))];
   let expectedLessonIds=[];
   if(kind==='course'){
    const trusted=catalogue.find(c=>c.id===courseId);
