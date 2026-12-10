@@ -18,7 +18,32 @@ export default async function handler(req,res){
   if(kind==='course'&&(courseId==='programme'||lessonIds.some((id,index)=>id!==courseId+':'+index)))return res.status(400).json({error:'The course completion reference is invalid.'});
   if(kind==='programme'&&courseId!=='programme')return res.status(400).json({error:'The programme certificate reference is invalid.'});
   const userRef=db.collection('users').doc(decoded.uid),userSnap=await userRef.get();if(!userSnap.exists||userSnap.data().status==='disabled')return res.status(403).json({error:'This learner account cannot receive a certificate.'});
-  const completed=new Set(Array.isArray(userSnap.data().done)?userSnap.data().done:[]);if(!lessonIds.every(id=>completed.has(id)))return res.status(403).json({error:'The Academy progress record does not show all required lessons as complete yet.'});
+  const staticCourses={
+   'digital-world':{title:'Discovering the Digital World',lessonCount:7},
+   'digital-skills':{title:'Digital Skills in Practice',lessonCount:9},
+   'basics':{title:'Cybersecurity Foundations',lessonCount:6},
+   'phishing':{title:'Phishing & Social Engineering',lessonCount:4},
+   'operations':{title:'Security Operations & Incident Response',lessonCount:4},
+   'emerging-ai':{title:'Emerging Threats & AI Security',lessonCount:6}
+  };
+  const managedSnap=await db.collection('managedCourses').get();
+  const managedCourses=managedSnap.docs.filter(d=>d.data().published===true&&Array.isArray(d.data().lessons)).map(d=>({id:d.id,title:d.data().title,lessonCount:d.data().lessons.length}));
+  const catalogue=[...Object.entries(staticCourses).map(([id,v])=>({id,...v})),...managedCourses.filter(c=>!staticCourses[c.id])];
+  let expectedLessonIds=[];
+  if(kind==='course'){
+   const trusted=catalogue.find(c=>c.id===courseId);
+   if(!trusted)return res.status(404).json({error:'This course is not in the published Academy catalogue.'});
+   if(courseTitle!==trusted.title||lessonIds.length!==trusted.lessonCount||lessonIds.some((id,index)=>id!==courseId+':'+index))return res.status(400).json({error:'The certificate request does not match the published course structure.'});
+   expectedLessonIds=lessonIds;
+  }else{
+   if(courseTitle!=='Infoshield Academy Learning Programme')return res.status(400).json({error:'The programme certificate details are invalid.'});
+   expectedLessonIds=catalogue.flatMap(c=>Array.from({length:c.lessonCount},(_,i)=>c.id+':'+i));
+   if(lessonIds.length!==expectedLessonIds.length||expectedLessonIds.some(id=>!lessonIds.includes(id)))return res.status(400).json({error:'The programme certificate request does not match the published Academy catalogue.'});
+  }
+  const completed=new Set(Array.isArray(userSnap.data().done)?userSnap.data().done:[]);if(!expectedLessonIds.every(id=>completed.has(id)))return res.status(403).json({error:'The Academy progress record does not show all required lessons as complete yet.'});
+  const now=Date.now(),rateRef=db.collection('apiRateLimits').doc('certificate-'+decoded.uid);
+  const allowed=await db.runTransaction(async tx=>{const snap=await tx.get(rateRef);const data=snap.exists?snap.data():{};const start=Number(data.windowStart||0),count=start>now-60000?Number(data.count||0):0;if(count>=5)return false;tx.set(rateRef,{windowStart:count?start:now,count:count+1,updatedAt:new Date(now)});return true;});
+  if(!allowed)return res.status(429).json({error:'Too many certificate requests. Please wait a minute and try again.'});
   const learnerName=String(userSnap.data().displayName||decoded.name||decoded.email||'Infoshield Academy Learner').slice(0,160);
   const indexId=createHmac('sha256',secret).update(decoded.uid+'|'+courseId).digest('hex');
   const indexRef=db.collection('certificateIndexes').doc(indexId);
