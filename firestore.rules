@@ -56,7 +56,9 @@ service cloud.firestore {
     request.resource.data.response.size() <= 5000 &&
     request.resource.data.title is string &&
     request.resource.data.title.size() <= 160 &&
-    request.resource.data.projectIndex is int;
+    request.resource.data.projectIndex is int &&
+    request.resource.data.projectIndex >= 0 && request.resource.data.projectIndex <= 4 &&
+    request.resource.data.status == 'submitted';
    allow read: if signedIn() && (resource.data.uid == request.auth.uid || adminRole());
    allow update: if adminRole() ||
     (signedIn() &&
@@ -65,7 +67,9 @@ service cloud.firestore {
      request.resource.data.response is string &&
      request.resource.data.response.size() >= 30 &&
      request.resource.data.response.size() <= 5000 &&
-     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['response', 'submittedAt']));
+     request.resource.data.status == 'submitted' &&
+     resource.data.status in ['submitted', 'changes_requested'] &&
+     request.resource.data.diff(resource.data).affectedKeys().hasOnly(['response', 'submittedAt', 'status']));
    allow delete: if superAdmin();
   }
   match /practicalAwards/{userId} {
