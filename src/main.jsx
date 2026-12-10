@@ -206,6 +206,7 @@ function App(){
   if(adminRole!=='superadmin'||!courses.length)return;
   const target=courses[courses.length-1];
   start(target,true);
+  setLessonNo(target.lessons.length);
   const simulatedDone=courses.flatMap(c=>c.lessons.map((_,i)=>c.id+':'+i));
   setDone(simulatedDone);
   setCourseCompletionRecord(null);
