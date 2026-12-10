@@ -1143,3 +1143,10 @@ main{margin-top:54px;margin-bottom:58px}
 .cashout-explainer>div{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start}
 .cashout-explainer>div>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#264a45;color:#b6e3d5;font-size:10px;font-weight:800}
 .cashout-explainer p{display:grid;gap:3px;margin:0}.cashout-explainer strong{color:#e4efea;font-size:10px}.cashout-explainer small,.cashout-explainer>small{color:#a9bfba;font-size:9px;line-height:1.6}
+
+/* Decision consequences: make each learner action and its impact explicit */
+.mission-feedback{display:grid;gap:7px}
+.mission-feedback>p{margin:0;line-height:1.65}
+.mission-feedback>small{display:block;padding:9px 11px;border-radius:7px;background:rgba(120,190,170,.09);color:#b9d5cc;font-size:11px;line-height:1.6}
+.mission-feedback.retry>small{background:rgba(220,160,100,.09);color:#f0c69b}
+.decision-footer .evidence-required{max-width:420px;line-height:1.5}
