@@ -25,6 +25,10 @@ service cloud.firestore {
   match /users/{userId}/fcmTokens/{tokenId} {
    allow read, create, update, delete: if signedIn() && request.auth.uid == userId && get(/databases/$(database)/documents/users/$(userId)).data.get('status', 'active') != 'disabled';
   }
+  match /certificates/{certificateId} {
+   // Certificates are issued and verified only through trusted server endpoints.
+   allow read, create, update, delete: if false;
+  }
   match /admins/{userId} {
    allow read: if signedIn() && (request.auth.uid == userId || superAdmin());
    allow create, update, delete: if superAdmin();
