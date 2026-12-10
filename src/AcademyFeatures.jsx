@@ -154,6 +154,7 @@ return <main className="academy-features academy-command">
   {tab==='momo-lab'&&<section className="command-section"><MomoInvestigation/></section>}
   {tab==='simulator'&&<section className="command-section">
     <div className="command-title"><div><span>MISSION CONTROL / 01</span><h2>Threat response simulator</h2><p>Choose an incident. Inspect the evidence. Decide what happens next.</p></div><b>{scenarioHistory.filter(id=>scenarioList.some(s=>s.id===id)).length}/{scenarioList.length} MISSIONS CLEARED</b></div>
+    {scenario.id.toLowerCase().includes('momo')&&<div className="momo-lab-launch"><div><small>ADVANCED PRACTICAL EXERCISE</small><h3>Go beyond the quick safety check</h3><p>Investigate a customer report using a case file, call and SMS evidence, a simulated wallet ledger, account-risk assessment and an incident response record.</p></div><button onClick={()=>setTab('momo-lab')}>Open MoMo investigation lab →</button></div>}
     <div className="mission-layout">
       <aside className="mission-rail"><label>AVAILABLE INCIDENTS</label>{scenarioList.map((s,i)=><button key={s.id} className={scenario.id===s.id?'current':''} onClick={()=>reset(s)}><span>0{i+1}</span><div><small>{s.tag}</small><b>{s.title}</b></div><i>{scenarioHistory.includes(s.id)?'✓':'↗'}</i></button>)}</aside>
       <article className="mission-workspace">
