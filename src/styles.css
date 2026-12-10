@@ -1425,3 +1425,11 @@ main{margin-top:54px;margin-bottom:58px}
 .programme-completion .completion-note{margin-top:25px;color:#b9ccc4}
 @keyframes programmeSparkle{0%,100%{opacity:.65;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
 @media(max-width:680px){.programme-stats{gap:7px}.programme-stats>div{padding:13px 5px}.programme-stats b{font-size:24px}.programme-stats span{font-size:8px;letter-spacing:.5px}.programme-certificate .programme-button{width:100%}.programme-emblem{width:86px;height:86px;font-size:40px}}
+
+.admin-programme-preview{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:22px 0 26px;padding:22px 24px;border:1px solid #d8c68d;border-radius:16px;background:linear-gradient(115deg,#173e3b,#244c55);color:#fff}
+.admin-programme-preview>div{max-width:650px}
+.admin-programme-preview .admin-eyebrow{color:#f0d58d}
+.admin-programme-preview h3{margin:7px 0;color:#fff;font-size:19px}
+.admin-programme-preview p{margin:0;color:#d8e5df;font-size:13px;line-height:1.6}
+.admin-programme-preview .primary{flex-shrink:0;background:linear-gradient(135deg,#f3d98f,#d9b451);border-color:#e6c66e;color:#193b37}
+@media(max-width:700px){.admin-programme-preview{align-items:stretch;flex-direction:column;padding:18px}.admin-programme-preview .primary{width:100%}}
