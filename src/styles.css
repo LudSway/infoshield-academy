@@ -1482,3 +1482,17 @@ main{margin-top:54px;margin-bottom:58px}
 .career-save-area .primary{width:100%}
 .career-save-notice{font-size:.9rem;color:#315b4b;margin:10px 0 0}
 @media(max-width:650px){.career-interest-panel{align-items:stretch;flex-direction:column;padding:20px}.career-save-area{max-width:none}.career-card-actions{flex-direction:column}.career-card-actions button{width:100%}}
+
+
+/* Course-specific end-of-course knowledge check */
+.course-knowledge-check{max-width:1040px;margin:0 auto}
+.course-quiz-progress{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin:18px 0 22px;border-radius:12px;background:#edf4ef;color:#245e4d;font-weight:700}
+.course-quiz-question{padding:20px;margin:18px 0;border:1px solid #dfe7df;border-radius:14px;background:#fff}
+.course-quiz-source{font-size:.76rem;letter-spacing:.08em;font-weight:800;color:#668477;margin-bottom:10px}
+.course-quiz-question h3{font-size:1.05rem;line-height:1.5;margin:0 0 14px}
+.course-quiz-question>button{display:block;width:100%;text-align:left;margin:9px 0;padding:14px 16px;border:1px solid #dfe6dc;border-radius:10px;background:#fff;color:#18342d;cursor:pointer}
+.course-quiz-question>button.chosen{border-color:#23745c;background:#edf5ee}
+.course-quiz-question>button:disabled{cursor:default;opacity:1}
+.course-quiz-question .feedback{margin:12px 0 0;padding:12px 14px;border-radius:9px;background:#f5f1e9;color:#765039;line-height:1.5}
+.course-knowledge-check>.primary:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:640px){.course-quiz-question{padding:15px}.course-quiz-question>button{padding:13px}.course-quiz-progress{font-size:.9rem}}
