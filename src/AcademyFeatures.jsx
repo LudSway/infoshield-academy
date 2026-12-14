@@ -169,7 +169,7 @@ return <main className="academy-features academy-command">
       <button className="training-session-card" onClick={()=>setTab('toolkit')}><span>07 / PERSONAL SECURITY</span><b>Personal safety toolkit</b><p>Apply practical habits to protect your own accounts, devices and information.</p><i>Open toolkit →</i></button>
     </div>
     <div className="training-overview-note"><b>Training environment</b><span>All cases use fictional information and simulated activity. Never enter real passwords, PINs, one-time codes or private customer information.</span></div>
-  </section>
+  </section>}
   {tab==='momo-lab'&&<section className="command-section"><MomoInvestigation/></section>}
   {tab==='simulator'&&<section className="command-section">
     <div className="command-title"><div><span>MISSION CONTROL / 01</span><h2>Threat response simulator</h2><p>Choose an incident. Inspect the evidence. Decide what happens next.</p></div><b>{scenarioHistory.filter(id=>scenarioList.some(s=>s.id===id)).length}/{scenarioList.length} MISSIONS CLEARED</b></div>
