@@ -1510,3 +1510,15 @@ main{margin-top:54px;margin-bottom:58px}
 .training-overview-note{display:flex;gap:14px;align-items:flex-start;padding:17px 20px;border-radius:12px;background:#f2f5f1;color:#51645a;line-height:1.5}
 .training-overview-note b{white-space:nowrap;color:#234b3d}
 @media(max-width:700px){.training-session-grid{grid-template-columns:1fr}.training-session-card{min-height:175px;padding:19px}.training-overview-note{flex-direction:column;gap:5px}}
+
+
+/* Incident response assessment and learner case report */
+.incident-report-stage>p{color:#5b6b65;line-height:1.6;margin:10px 0 18px}
+.incident-report-stage textarea{display:block;width:100%;min-height:130px;padding:14px;border:1px solid #cbd8d0;border-radius:12px;background:#fff;color:#18372d;font:inherit;line-height:1.55;resize:vertical}
+.incident-report-stage textarea:focus{outline:2px solid #78ad94;outline-offset:2px}
+.incident-assessment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.incident-assessment-grid>div{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid #cfe0d5;border-radius:12px;background:#f3f8f4}
+.incident-assessment-grid strong{font-size:1.45rem;color:#176b4f}
+.incident-assessment-grid span{font-size:.85rem;color:#52675d}
+.mission-result blockquote{margin:10px 0 20px;padding:15px 18px;border-left:3px solid #78ad94;background:#f5f8f5;border-radius:0 10px 10px 0;white-space:pre-wrap;color:#40584c;line-height:1.6}
+@media(max-width:620px){.incident-assessment-grid{grid-template-columns:1fr}.incident-assessment-grid>div{flex-direction:row;align-items:center;justify-content:space-between}}
