@@ -70,7 +70,7 @@ return <section className="momo-investigation">
 </section>;
 }
 
-export default function AcademyFeatures({courses=[],user=null,progress={},initialTab='simulator',onProgressChange=()=>{},onStartCourse=()=>{},onThreatWatch=()=>{}}){
+export default function AcademyFeatures({courses=[],user=null,progress={},initialTab='overview',onProgressChange=()=>{},onStartCourse=()=>{},onThreatWatch=()=>{}}){
 const[tab,setTab]=useState(initialTab),[scenarioList,setScenarioList]=useState(defaultScenarios),[scenario,setScenario]=useState(defaultScenarios[0]),[step,setStep]=useState(0),[choice,setChoice]=useState(null),[checked,setChecked]=useState(false),[complete,setComplete]=useState(false),[ghanaScenario,setGhanaScenario]=useState(ghana[0]),[ghanaStep,setGhanaStep]=useState(0),[ghanaChoice,setGhanaChoice]=useState(null),[ghanaChecked,setGhanaChecked]=useState(false),[ghanaComplete,setGhanaComplete]=useState(false),[momoStage,setMomoStage]=useState(0),[track,setTrack]=useState(progress.pathway||'explorer'),[done,setDone]=useState(progress.projectsCompleted||[]),[notes,setNotes]=useState(progress.projectNotes||{}),[scenarioHistory,setScenarioHistory]=useState(progress.simulationsCompleted||[]),[submitting,setSubmitting]=useState(false),[feedback,setFeedback]=useState(''),[revealedClues,setRevealedClues]=useState([]),[aiExerciseIndex,setAiExerciseIndex]=useState(0),[aiAnswer,setAiAnswer]=useState(null),[aiChecked,setAiChecked]=useState(false),[projectSteps,setProjectSteps]=useState(progress.projectSteps||{}),[aiCasesCompleted,setAiCasesCompleted]=useState(progress.aiCasesCompleted||[]),[projectReviews,setProjectReviews]=useState({}),[practicalAward,setPracticalAward]=useState(null),[artifactStep,setArtifactStep]=useState(0);
 useEffect(()=>{if(initialTab)setTab(initialTab);},[initialTab]);
 useEffect(()=>{if(firebaseReady){getDoc(doc(db,'learningContent','simulations')).then(s=>{if(s.exists()&&Array.isArray(s.data().items)&&s.data().items.length){setScenarioList(s.data().items);setScenario(s.data().items[0]);}}).catch(()=>{});}},[]);
@@ -147,7 +147,7 @@ if(caseId.includes('school'))return correct?{title:'PERSONAL DETAILS PROTECTED',
 return correct?{title:'SAFE ACTION TAKEN',detail:'You paused and checked the request before acting.',next:'Use the same verification habit in a real situation.'}:{title:'RISK NOT RESOLVED',detail:'The action you chose did not independently verify the sender or request.',next:'Pause and use a trusted channel you obtain independently.'};
 };
 const finishScenario=()=>{setComplete(true);const next=[...new Set([...scenarioHistory,scenario.id])];setScenarioHistory(next);saveProgress({simulationsCompleted:next});};
-const topics=[['simulator','Safety simulator'],['momo-lab','MoMo investigation'],['ghana','Ghana scenarios'],['ai','AI awareness'],['toolkit','Safety toolkit'],['pathways','Learning pathways'],['projects','Mini-projects']];
+const topics=[['overview','Training home'],['simulator','Incident simulator'],['momo-lab','MoMo investigation'],['ghana','Ghana field cases'],['ai','AI investigations'],['toolkit','Safety toolkit'],['pathways','Learning pathways'],['projects','Practical projects']];
 const activeTrack=tracks.find(t=>t.id===track)||tracks[0],recommended=courses.filter(c=>activeTrack.ids.includes(c.id));
 const download=()=>{const text='INFOSHIELD ACADEMY — PERSONAL CYBER SAFETY TOOLKIT\n\n'+toolkit.map(x=>x[0]+'\n'+x[1]).join('\n\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='infoshield-cyber-safety-toolkit.txt';a.click();URL.revokeObjectURL(url)};
 return <main className="academy-features academy-command">
@@ -157,6 +157,19 @@ return <main className="academy-features academy-command">
   </header>
   <nav className="command-nav">{topics.map(([id,label],i)=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span>0{i+1}</span>{label}</button>)}</nav>
   <section className="command-briefing-grid" aria-label="Your field training record"><article><small>INCIDENTS RESOLVED</small><b>{scenarioHistory.length}</b><span>Across simulator and Ghana field cases</span></article><article><small>FIELD ASSIGNMENTS</small><b>{done.length}/{projects.length}</b><span>Practical tasks marked complete</span></article><article><small>AI CASE FILES</small><b>{aiCasesCompleted.length}/{aiExercises.length}</b><span>Investigations successfully assessed</span></article></section>
+  {tab==='overview'&&<section className="command-section training-overview">
+    <div className="command-title"><div><span>YOUR PRACTICAL TRAINING FLOOR</span><h2>Choose a training session.</h2><p>Work through realistic, fictional cases. Inspect the information, make decisions and learn from the outcome.</p></div><b>7 TRAINING AREAS</b></div>
+    <div className="training-session-grid">
+      <button className="training-session-card training-session-featured" onClick={()=>setTab('simulator')}><span>01 / INCIDENT RESPONSE</span><b>Incident response simulator</b><p>Review incident evidence, identify warning signs and choose an appropriate response.</p><i>Start simulation →</i></button>
+      <button className="training-session-card" onClick={()=>setTab('momo-lab')}><span>02 / FRAUD INVESTIGATION</span><b>MoMo investigation lab</b><p>Examine a fictional customer report, call and message evidence, transaction history and risk indicators.</p><i>Open investigation →</i></button>
+      <button className="training-session-card" onClick={()=>setTab('ghana')}><span>03 / GHANA FIELD CASES</span><b>Everyday digital threats</b><p>Practise decisions around mobile money, impersonation, online shopping and school-related scams.</p><i>Explore field cases →</i></button>
+      <button className="training-session-card" onClick={()=>setTab('ai')}><span>04 / AI SECURITY</span><b>AI and identity investigations</b><p>Assess synthetic media, suspicious AI-assisted requests and safe use of AI tools.</p><i>Investigate cases →</i></button>
+      <button className="training-session-card" onClick={()=>setTab('projects')}><span>05 / SKILLS PRACTICE</span><b>Practical projects</b><p>Complete guided tasks and submit evidence of what you learned for review.</p><i>View assignments →</i></button>
+      <button className="training-session-card" onClick={()=>setTab('pathways')}><span>06 / SPECIALIST DEVELOPMENT</span><b>Learning pathways</b><p>Explore areas of cybersecurity and identify the knowledge to build next.</p><i>Explore pathways →</i></button>
+      <button className="training-session-card" onClick={()=>setTab('toolkit')}><span>07 / PERSONAL SECURITY</span><b>Personal safety toolkit</b><p>Apply practical habits to protect your own accounts, devices and information.</p><i>Open toolkit →</i></button>
+    </div>
+    <div className="training-overview-note"><b>Training environment</b><span>All cases use fictional information and simulated activity. Never enter real passwords, PINs, one-time codes or private customer information.</span></div>
+  </section>
   {tab==='momo-lab'&&<section className="command-section"><MomoInvestigation/></section>}
   {tab==='simulator'&&<section className="command-section">
     <div className="command-title"><div><span>MISSION CONTROL / 01</span><h2>Threat response simulator</h2><p>Choose an incident. Inspect the evidence. Decide what happens next.</p></div><b>{scenarioHistory.filter(id=>scenarioList.some(s=>s.id===id)).length}/{scenarioList.length} MISSIONS CLEARED</b></div>
