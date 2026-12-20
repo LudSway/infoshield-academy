@@ -30,6 +30,32 @@ export default async function handler(req,res){
   const managedCourses=managedSnap.docs.filter(d=>d.data().published===true&&Array.isArray(d.data().lessons)).map(d=>({id:d.id,title:d.data().title,lessonCount:d.data().lessons.length}));
   const managedById=new Map(managedCourses.map(c=>[c.id,c])),deletedIds=new Set(tombstoneSnap.docs.map(d=>d.id));
   const catalogue=[...Object.entries(staticCourses).filter(([id])=>!deletedIds.has(id)).map(([id,v])=>managedById.get(id)||({id,...v})),...managedCourses.filter(c=>!staticCourses[c.id]&&!deletedIds.has(c.id))];
+  if(kind==='reconcile'){
+   const completed=new Set(Array.isArray(userSnap.data().done)?userSnap.data().done:[]);
+   const eligible=catalogue.filter(c=>c.lessonCount>0&&Array.from({length:c.lessonCount},(_,i)=>c.id+':'+i).every(id=>completed.has(id)));
+   if(eligible.length>catalogue.length)return res.status(400).json({error:'The completion record could not be reconciled.'});
+   const issued=[];
+   for(const course of eligible){
+    const indexId=createHmac('sha256',secret).update(decoded.uid+'|'+course.id).digest('hex');
+    const indexRef=db.collection('certificateIndexes').doc(indexId);
+    const record=await db.runTransaction(async tx=>{
+     const index=await tx.get(indexRef);
+     if(index.exists){
+      const existing=await tx.get(db.collection('certificates').doc(index.data().certificateId));
+      if(existing.exists)return existing.data();
+     }
+     const certificateId='INF-'+new Date().getUTCFullYear()+'-'+randomBytes(12).toString('hex').toUpperCase();
+     const issuedAt=new Date().toISOString();
+     const payload={certificateId,uid:decoded.uid,learnerName:String(userSnap.data().displayName||decoded.name||decoded.email||'Infoshield Academy Learner').slice(0,160),courseId:course.id,courseTitle:course.title,issuedAt,kind:'course'};
+     const record={...payload,signature:signatureFor(secret,payload),status:'active',createdAt:new Date()};
+     tx.set(db.collection('certificates').doc(certificateId),record);
+     tx.set(indexRef,{certificateId,uid:decoded.uid,courseId:course.id,createdAt:new Date()});
+     return record;
+    });
+    issued.push({certificateId:record.certificateId,learnerName:record.learnerName,courseId:record.courseId,courseTitle:record.courseTitle,issuedAt:record.issuedAt,kind:record.kind,signature:record.signature,status:record.status});
+   }
+   return res.status(200).json({reconciled:true,issued,completedCourses:eligible.length});
+  }
   let expectedLessonIds=[];
   if(kind==='course'){
    const trusted=catalogue.find(c=>c.id===courseId);
